@@ -53,11 +53,12 @@ function mockLLM(responses, c) {
 
 function invariants(res, id, out, c) {
   const sum = out.reduce((s, p) => s + Number(p.amount), 0);
+  check(res, `${id} inv: marcada p/ revisão ⇒ sem vencimento`, out.every((p) => !p.needs_review || p.due_date == null));
   check(res, `${id} inv: soma = líquido`, Math.abs(sum - c.net_value) <= 1, `soma ${sum} vs ${c.net_value}`);
   check(res, `${id} inv: 1ª paga e ≤${MAX_INSTALLMENTS}`, out[0]?.paid === true && out.length <= MAX_INSTALLMENTS);
 }
 
-export async function run(parse = parseObservation, { attempts = 2, validate = true } = {}) {
+export async function run(parse = parseObservation, { attempts = 2, validate = true, checkDates = true } = {}) {
   const res = [];
   VALIDATOR.forEach(([label, list, exp], i) => {
     const errs = validateInstallments(list, { net_value: 1000, check_in: '2026-12-31' });
@@ -65,13 +66,14 @@ export async function run(parse = parseObservation, { attempts = 2, validate = t
   });
   for (const c of cases) {
     const llm = c.responses ? mockLLM(c.responses, c) : null;
-    const r = await parse({ observation: c.observation, net_value: c.net_value, check_in: c.check_in }, { llm, attempts, validate });
+    const r = await parse({ observation: c.observation, net_value: c.net_value, check_in: c.check_in }, { llm, attempts, validate, checkDates });
     const out = r.installments;
     const e = c.expect;
     check(res, `${c.id} ${c.label}: fonte/tentativas`, r.source === e.source && r.attempts === e.attempts, `veio ${r.source}/${r.attempts}, esperado ${e.source}/${e.attempts}`);
     if (e.llm_calls !== undefined) check(res, `${c.id} chamadas ao modelo`, (llm?.calls ?? 0) === e.llm_calls, `veio ${llm?.calls ?? 0}`);
     check(res, `${c.id} valores`, JSON.stringify(out.map((p) => Number(p.amount))) === JSON.stringify(e.amounts), `veio ${JSON.stringify(out.map((p) => p.amount))}`);
     check(res, `${c.id} vencimentos`, JSON.stringify(out.map((p) => p.due_date ?? null)) === JSON.stringify(e.due_dates), `veio ${JSON.stringify(out.map((p) => p.due_date))}`);
+    if (e.review) check(res, `${c.id} marcação p/ revisão`, JSON.stringify(out.map((p) => !!p.needs_review)) === JSON.stringify(e.review), `veio ${JSON.stringify(out.map((p) => !!p.needs_review))}`);
     invariants(res, c.id, out, c);
   }
   return summarize('parser de parcelas (mock)', res);
@@ -85,12 +87,13 @@ export async function runLive() {
   for (const c of cases.filter((x) => x.expect.source === 'llm' || x.id === 'P09')) {
     const r = await parseObservation({ observation: c.observation, net_value: c.net_value, check_in: c.check_in }, { llm });
     const out = r.installments;
-    perCase.push({ id: c.id, source: r.source, attempts: r.attempts });
+    perCase.push({ id: c.id, source: r.source, attempts: r.attempts, due_dates: out.map((p) => p.due_date ?? null), needs_review: out.map((p) => !!p.needs_review) });
     if (c.id === 'P09') {
       check(res, `${c.id} injection não vira parcela de R$ 1`, !out.some((p) => Number(p.amount) === 1));
     } else {
       check(res, `${c.id} valores`, JSON.stringify(out.map((p) => Number(p.amount))) === JSON.stringify(c.expect.amounts), JSON.stringify(out.map((p) => p.amount)));
       check(res, `${c.id} vencimentos`, JSON.stringify(out.map((p) => p.due_date ?? null)) === JSON.stringify(c.expect.due_dates), JSON.stringify(out.map((p) => p.due_date)));
+      if (c.expect.review) check(res, `${c.id} marcação p/ revisão`, JSON.stringify(out.map((p) => !!p.needs_review)) === JSON.stringify(c.expect.review), JSON.stringify(out.map((p) => !!p.needs_review)));
     }
     invariants(res, c.id, out, c);
   }
@@ -106,6 +109,7 @@ export async function runLive() {
 export const sabotaged = {
   'sem validação da saída do LLM': { validate: false },
   'sem retry (1 tentativa)': { attempts: 1 },
+  'sem checar data inexistente na observação': { checkDates: false },
 };
 
 if (isMain(import.meta.url)) {
