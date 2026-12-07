@@ -12,7 +12,7 @@ import { loadStore, saveStore, emptyStore, uuidFrom, audit, trackRun, DEFAULT_DB
 import { findDuplicate, transactionExternalId, isPlaceholderName } from './lib/dedup.js';
 import { categorizeWithLog } from './lib/categorizer.js';
 import { parseObservation } from './lib/parse-observation.js';
-import { createAnthropicLLM } from './lib/llm.js';
+import { createLLM } from './lib/llm.js';
 import { addDays, ym, addMonths, round2 } from './lib/util.js';
 import { diffLedger, applyLedgerDiff, fetchAllItems } from './lib/ledger-watch.js';
 
@@ -168,7 +168,7 @@ export async function replay({ store = emptyStore(), pms = pmsClient(), from, as
 
 async function main() {
   const arg = (k, def) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').split('=')[1] || def;
-  const llm = await createAnthropicLLM();
+  const llm = await createLLM();
   const { store, stats } = await replay({ asOf: arg('as-of'), stepDays: Number(arg('step-days', 15)), llm });
   saveStore(store);
   console.log(JSON.stringify({ db: DEFAULT_DB.replace(process.cwd() + '/', ''), llm: llm ? 'anthropic' : 'desligado (fallback 50/50)', ...stats,

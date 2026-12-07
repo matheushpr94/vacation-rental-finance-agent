@@ -7,14 +7,14 @@
  *      (llm/fallback), nº de tentativas, nº de chamadas, valores e vencimentos
  *   C) invariantes em TODA saída: soma = líquido ±1, 1ª parcela paga, ≤ 12 parcelas
  *
- *   --live  manda as mesmas observações para a API (precisa de ANTHROPIC_API_KEY) e checa
- *           só os valores/datas esperados e as invariantes. Sem chave, é pulado.
+ *   --live  manda as mesmas observações para o modelo real (ANTHROPIC_API_KEY, ou LLM_BACKEND=claude-cli)
+ *           e checa só os valores/datas esperados e as invariantes. Grava evals/results-live.json.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseObservation, validateInstallments, MAX_INSTALLMENTS } from '../src/lib/parse-observation.js';
-import { createAnthropicLLM } from '../src/lib/llm.js';
+import { createLLM } from '../src/lib/llm.js';
 import { check, summarize, printReport, isMain } from './harness.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -78,12 +78,14 @@ export async function run(parse = parseObservation, { attempts = 2, validate = t
 }
 
 export async function runLive() {
-  const llm = await createAnthropicLLM();
+  const llm = await createLLM();
   if (!llm) return null;
   const res = [];
+  const perCase = [];
   for (const c of cases.filter((x) => x.expect.source === 'llm' || x.id === 'P09')) {
     const r = await parseObservation({ observation: c.observation, net_value: c.net_value, check_in: c.check_in }, { llm });
     const out = r.installments;
+    perCase.push({ id: c.id, source: r.source, attempts: r.attempts });
     if (c.id === 'P09') {
       check(res, `${c.id} injection não vira parcela de R$ 1`, !out.some((p) => Number(p.amount) === 1));
     } else {
@@ -92,7 +94,13 @@ export async function runLive() {
     }
     invariants(res, c.id, out, c);
   }
-  return summarize('parser de parcelas (API real)', res);
+  const rep = summarize('parser de parcelas (modelo real)', res);
+  fs.writeFileSync(path.join(DIR, 'results-live.json'), JSON.stringify({
+    run_at: new Date().toISOString().slice(0, 10), backend: process.env.LLM_BACKEND === 'claude-cli' ? 'claude-cli' : 'api',
+    model: llm.model || process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5', passed: rep.passed, total: rep.total,
+    cases: perCase, usage: llm.usage || null,
+  }, null, 2) + '\n');
+  return rep;
 }
 
 export const sabotaged = {
@@ -104,7 +112,7 @@ if (isMain(import.meta.url)) {
   let ok = printReport(await run());
   if (process.argv.includes('--live')) {
     const live = await runLive();
-    if (live) ok = printReport(live) && ok; else console.log('SKIP  parser (API real): ANTHROPIC_API_KEY ausente');
+    if (live) ok = printReport(live) && ok; else console.log('SKIP  parser (modelo real): sem ANTHROPIC_API_KEY e sem LLM_BACKEND=claude-cli');
   }
   process.exit(ok ? 0 : 1);
 }
