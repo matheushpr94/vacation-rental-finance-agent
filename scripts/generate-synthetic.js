@@ -12,11 +12,15 @@
  *   - despesas sazonais (energia no verão, 13º em dezembro, IPTU parcelado) e anomalias plantadas
  *   - lançamento repetido em dois extratos (sobreposição de janela)
  *   - relatório manual da gestora com lançamentos faltando, um duplicado e um valor errado
+ *   - cada lançamento tem um id ESTÁVEL na PMS, e a gestora MEXE no extrato depois de publicado:
+ *     edita valor e data de um lançamento, lança uma duplicata e depois a remove, remove e relança
+ *     um item (id novo, mesmos dados) e lança um item retroativo num mês já fechado
  *
- * Saída: data/pms/{meta,reservations,statements}.json e data/manager-reports/*.csv
+ * Saída: data/pms/{meta,reservations,statements,changes}.json e data/manager-reports/*.csv
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { rng, addDays, round2, addMonths, lastDayOfMonth, daysBetween } from '../src/lib/util.js';
 
@@ -206,10 +210,54 @@ function buildStatements(reservations) {
   st['2026-09'].debits.find((x) => /energia/i.test(x.description)).value = 2480.35;
   // repetição: o mesmo lançamento aparece também no extrato do mês seguinte (fechamento atrasado)
   const dup = st['2026-08'].debits.find((x) => /lavanderia/i.test(x.description));
-  st['2026-09'].debits.push({ ...dup, _note: 'repetido do extrato anterior' });
+  st['2026-09'].debits.push({ ...dup, _note: 'repetido do extrato anterior', _dupOf: dup });
 
   for (const v of Object.values(st)) { v.debits.sort((a, b) => a.date.localeCompare(b.date)); v.credits.sort((a, b) => a.date.localeCompare(b.date)); }
   return st;
+}
+
+// ── ids estáveis e mudanças que a gestora faz no extrato depois de publicado ─────────────────
+// Não usam o gerador aleatório R: as reservas, os extratos e os relatórios continuam idênticos.
+const itemId = (key) => crypto.createHash('sha1').update(`${SEED}:${key}`).digest('hex').slice(0, 24);
+
+/** Dá a cada lançamento o id que ele tem na PMS. O repetido no extrato seguinte mantém o MESMO id. */
+function assignItemIds(statements) {
+  let n = 0;
+  for (const mk of Object.keys(statements).sort()) for (const kind of ['debits', 'credits']) for (const x of statements[mk][kind]) if (!x._dupOf) x.id = itemId(`item:${++n}`);
+  for (const v of Object.values(statements)) for (const kind of ['debits', 'credits']) {
+    v[kind] = v[kind].map((x) => { const { _dupOf, id, ...rest } = x; return { id: _dupOf ? _dupOf.id : id, ...rest }; });
+  }
+}
+
+/**
+ * A gestora mexe no extrato depois de publicado. Cada caso veio de um incidente da versão em produção.
+ * Itens novos ganham `visible_from` (só aparecem na PMS a partir dessa data); edições e remoções ficam
+ * em changes.json e o client da PMS aplica conforme a data da consulta.
+ */
+function plantSourceChanges(st) {
+  const edits = [], removals = [];
+  const find = (mk, re) => { const x = st[mk].debits.find((d) => re.test(d.description)); if (!x) throw new Error(`plant: ${re} não achado em ${mk}`); return x; };
+  const add = (mk, item) => { st[mk].debits.push(item); st[mk].debits.sort((a, b) => a.date.localeCompare(b.date)); return item; };
+
+  // 1. edição: corrige o valor e, semanas depois, a data do MESMO lançamento (mesmo id)
+  const ed = find('2026-08', /honor[aá]rios contador/i);
+  edits.push({ id: ed.id, visible_from: '2026-09-12', set: { value: 334.5 } });
+  edits.push({ id: ed.id, visible_from: '2026-10-06', set: { date: addDays(ed.date, 3) } });
+
+  // 2. duplicata: o mesmo pagamento lançado duas vezes; a gestora remove a cópia depois
+  const base = find('2026-09', /pagamento solicitado|repasse aos propriet/i);
+  const dupl = add('2026-09', { id: itemId('plant:duplicate'), date: '2026-09-30', description: base.description, value: base.value, visible_from: '2026-10-03' });
+  removals.push({ id: dupl.id, visible_from: '2026-10-21' });
+
+  // 3. removido e relançado: some do extrato e volta no dia seguinte com id novo e os mesmos dados
+  const rr = find('2026-09', /[aá]gua|saneamento/i);
+  removals.push({ id: rr.id, visible_from: '2026-10-08' });
+  const rr2 = add('2026-09', { id: itemId('plant:readded'), date: rr.date, description: rr.description, value: rr.value, visible_from: '2026-10-09' });
+
+  // 4. retroativo: lançado em outubro com data de julho, mês que já saiu da janela do sync
+  const retro = add('2026-07', { id: itemId('plant:retroactive'), date: '2026-07-21', description: 'Diferença FGTS caseiro (lançada depois)', value: 86, visible_from: '2026-10-15' });
+
+  return { edits, removals, cases: { edited: ed.id, duplicate_removed: dupl.id, removed_and_readded: { old: rr.id, new: rr2.id }, retroactive: retro.id } };
 }
 
 /** Relatório manual da gestora (o que os proprietários recebiam): omite lançamentos, duplica um e erra um valor. */
@@ -235,7 +283,9 @@ function buildManagerReports(statements) {
 function main() {
   const reservations = buildReservations();
   const statements = buildStatements(reservations);
-  const reports = buildManagerReports(statements);
+  const reports = buildManagerReports(statements); // feito antes das mudanças: é a foto que a gestora mandou
+  assignItemIds(statements);
+  const changes = plantSourceChanges(statements);
 
   const pub = reservations.map((r) => {
     const { _plan, _truth, _captureDelay, ...rest } = r;
@@ -256,6 +306,7 @@ function main() {
   }, null, 2) + '\n');
   fs.writeFileSync(path.join(pmsDir, 'reservations.json'), JSON.stringify(pub, null, 1) + '\n');
   fs.writeFileSync(path.join(pmsDir, 'statements.json'), JSON.stringify(statements, null, 1) + '\n');
+  fs.writeFileSync(path.join(pmsDir, 'changes.json'), JSON.stringify(changes, null, 1) + '\n');
   for (const [mk, csv] of Object.entries(reports)) fs.writeFileSync(path.join(repDir, `relatorio-gestora-${mk}.csv`), csv);
 
   const nDeb = Object.values(statements).reduce((s, v) => s + v.debits.length, 0);

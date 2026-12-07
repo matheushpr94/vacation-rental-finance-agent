@@ -2,86 +2,103 @@
  "2025-01": {
   "debits": [
    {
+    "id": "1a001243f55aa1123f2a85cd",
     "date": "2025-01-05",
     "description": "2. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "bcedc85bd4e1987a6371e370",
     "date": "2025-01-06",
     "description": "Conta de energia",
     "value": 1236.53
    },
    {
+    "id": "76a1dee3778cfea350f3e3cc",
     "date": "2025-01-07",
     "description": "2. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "df34c3c5b4bf3f064b4f5dd8",
     "date": "2025-01-08",
     "description": "Cesta de café da manhã",
     "value": 206.41
    },
    {
+    "id": "d359e7e2d4718eb54ede2c16",
     "date": "2025-01-09",
     "description": "Lâmpadas LED",
     "value": 322.89
    },
    {
+    "id": "aa992ab50e14b9591be0114f",
     "date": "2025-01-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "dbcc41f8060a8dce044cccb9",
     "date": "2025-01-12",
     "description": "2. Saneamento",
     "value": 160.34
    },
    {
+    "id": "73f0f38cb149f64132cc9fdf",
     "date": "2025-01-12",
     "description": "Cesta de café da manhã",
     "value": 226.82
    },
    {
+    "id": "4f5b7a15ad88fa30435e982a",
     "date": "2025-01-13",
     "description": "Pastilha de cloro",
     "value": 421.37
    },
    {
+    "id": "0a44e1458f91ed00caea2ae9",
     "date": "2025-01-15",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "86f7792ad8d14e7132209a4c",
     "date": "2025-01-15",
     "description": "Lavanderia mensal",
     "value": 971.73
    },
    {
+    "id": "3c75aac771991b65b30e7cad",
     "date": "2025-01-15",
     "description": "4. Conserto chuveiro",
     "value": 363.96
    },
    {
+    "id": "6682c73bfa33eb80eef9f53e",
     "date": "2025-01-20",
     "description": "Cesta de café da manhã",
     "value": 204.06
    },
    {
+    "id": "c6cfac1420ad8ef6371f697f",
     "date": "2025-01-22",
     "description": "4. Gás cozinha",
     "value": 503.41
    },
    {
+    "id": "8664191c84a32528e596f4dd",
     "date": "2025-01-22",
     "description": "Diarista extra feriado",
     "value": 579.19
    },
    {
+    "id": "2443d6e9354d583a3f426730",
     "date": "2025-01-23",
     "description": "1. Gás cozinha",
     "value": 436.55
    },
    {
+    "id": "286aeaa39ba72a9c5b4c161f",
     "date": "2025-01-31",
     "description": "5. Amenities hóspedes",
     "value": 165.54
@@ -89,26 +106,31 @@
   ],
   "credits": [
    {
+    "id": "2462b3097b0fa1732d877f6d",
     "date": "2025-01-08",
     "description": "Repasse reserva CE007 parc. 2",
     "value": 2061.67
    },
    {
+    "id": "aa111698f9c4c246158ab227",
     "date": "2025-01-14",
     "description": "Repasse reserva CE012 parc. 1",
     "value": 818.55
    },
    {
+    "id": "3d7d908d3a286032e80e2b6b",
     "date": "2025-01-19",
     "description": "Repasse reserva CE005 parc. 2",
     "value": 5748.12
    },
    {
+    "id": "a28d0514c5b95e99d8e61a7c",
     "date": "2025-01-24",
     "description": "Repasse reserva CE008 parc. 1",
     "value": 4700.5
    },
    {
+    "id": "7b542b54dc44c9a1dc4fe381",
     "date": "2025-01-25",
     "description": "Repasse reserva CE004 parc. 2",
     "value": 4989.08
@@ -118,86 +140,103 @@
  "2025-02": {
   "debits": [
    {
+    "id": "67fbcc314375080ef6867492",
     "date": "2025-02-05",
     "description": "5. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "8cffe4efecd070d233a13328",
     "date": "2025-02-06",
     "description": "Recarga de gás",
     "value": 514.05
    },
    {
+    "id": "5be8c04be2a55fe0d766d522",
     "date": "2025-02-07",
     "description": "5. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "7b31ecfa2086284755a6f108",
     "date": "2025-02-08",
     "description": "Pag. solicitado Energia",
     "value": 1217.54
    },
    {
+    "id": "1849a42ca0e8b996e881cb5c",
     "date": "2025-02-09",
     "description": "Kit boas-vindas",
     "value": 174.21
    },
    {
+    "id": "b24848dcd622d9e62417d536",
     "date": "2025-02-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "16c2a6a2acf796a2699a6721",
     "date": "2025-02-10",
     "description": "IPTU parcela 1/10",
     "value": 236.4
    },
    {
+    "id": "a07d46593bd33ad80a0f90dd",
     "date": "2025-02-12",
     "description": "Conta de água",
     "value": 154.14
    },
    {
+    "id": "89c85edcae14877a6b55947d",
     "date": "2025-02-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "ccb656372f55dcb05ba43261",
     "date": "2025-02-16",
     "description": "1. Produtos piscina",
     "value": 429.59
    },
    {
+    "id": "14653eecdff4f8f6a3295077",
     "date": "2025-02-16",
     "description": "5. Amenities hóspedes",
     "value": 216.07
    },
    {
+    "id": "8dc9bb0f2b64f334409e92bc",
     "date": "2025-02-17",
     "description": "Manutenção ar-condicionado",
     "value": 772.35
    },
    {
+    "id": "9a2929c39ba0b91b36af25cb",
     "date": "2025-02-17",
     "description": "3. Refil purificador",
     "value": 323.31
    },
    {
+    "id": "252d84f8fd9c77c075a6454b",
     "date": "2025-02-23",
     "description": "Recarga de gás",
     "value": 492.54
    },
    {
+    "id": "47457b6a33fabce733a604bc",
     "date": "2025-02-23",
     "description": "5. Amenities hóspedes",
     "value": 165.05
    },
    {
+    "id": "8076f43bbf1736e0264cfd95",
     "date": "2025-02-25",
     "description": "Lavanderia mensal",
     "value": 890.63
    },
    {
+    "id": "f2047e6238008828765921ce",
     "date": "2025-02-28",
     "description": "0. Diárias camareira",
     "value": 675.43
@@ -205,41 +244,49 @@
   ],
   "credits": [
    {
+    "id": "22095a0bce36da309a4c6b6c",
     "date": "2025-02-04",
     "description": "Repasse reserva CE009 parc. 1",
     "value": 1951.6
    },
    {
+    "id": "0b5d003c72035097c45a10f0",
     "date": "2025-02-08",
     "description": "Repasse reserva CE009 parc. 2",
     "value": 2927.4
    },
    {
+    "id": "9cc36c644e48576e71bb0e75",
     "date": "2025-02-13",
     "description": "Repasse reserva CE013 parc. 2",
     "value": 3024.58
    },
    {
+    "id": "ebc6566651f7b050080ccaab",
     "date": "2025-02-17",
     "description": "Repasse reserva CE007 parc. 3",
     "value": 3436.13
    },
    {
+    "id": "ca223708610306837151f933",
     "date": "2025-02-19",
     "description": "Repasse reserva CE006 parc. 2",
     "value": 5819.1
    },
    {
+    "id": "6b176eff52a686c48f01f47c",
     "date": "2025-02-21",
     "description": "Repasse reserva CE012 parc. 2",
     "value": 1227.83
    },
    {
+    "id": "b9216565251a667809c8900a",
     "date": "2025-02-27",
     "description": "Repasse reserva CE013 parc. 1",
     "value": 3024.58
    },
    {
+    "id": "6b56171c550d97e535c68239",
     "date": "2025-02-28",
     "description": "Repasse reserva CE008 parc. 2",
     "value": 4700.5
@@ -249,86 +296,103 @@
  "2025-03": {
   "debits": [
    {
+    "id": "f35484d835f06d587a8b236a",
     "date": "2025-03-03",
     "description": "Kit boas-vindas",
     "value": 149.33
    },
    {
+    "id": "fca61a7ac77dea0741c9ef47",
     "date": "2025-03-05",
     "description": "1. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "f765a2685eb38cb10af8882e",
     "date": "2025-03-06",
     "description": "Pastilha de cloro",
     "value": 420
    },
    {
+    "id": "5999f84f6230a3c08114ad52",
     "date": "2025-03-07",
     "description": "5. Energia",
     "value": 1366.2
    },
    {
+    "id": "ecf303a9fd5d198a0a07fbc7",
     "date": "2025-03-07",
     "description": "5. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "86f7c4bcab14769f1f17b4b7",
     "date": "2025-03-08",
     "description": "3. Amenities hóspedes",
     "value": 147.12
    },
    {
+    "id": "d5628b5aea386651ea158d16",
     "date": "2025-03-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "c11f4bc61a429568ff1b9626",
     "date": "2025-03-10",
     "description": "IPTU parcela 2/10",
     "value": 236.4
    },
    {
+    "id": "fc0559ad5115b68d0eed6498",
     "date": "2025-03-12",
     "description": "Conta de água",
     "value": 258.47
    },
    {
+    "id": "8b2db75f822695dc76aa1abd",
     "date": "2025-03-12",
     "description": "Kit boas-vindas",
     "value": 208.81
    },
    {
+    "id": "735fd1949f4c6322149c0e61",
     "date": "2025-03-13",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "af507a8a82e04c625961e564",
     "date": "2025-03-15",
     "description": "Lavanderia mensal",
     "value": 779.3
    },
    {
+    "id": "8e6b4d6cb5792ae0fd9a1927",
     "date": "2025-03-16",
     "description": "6. Conserto chuveiro",
     "value": 504.91
    },
    {
+    "id": "4087329e0b3a718a02b7594b",
     "date": "2025-03-17",
     "description": "Eletricista - troca disjuntor",
     "value": 254.84
    },
    {
+    "id": "6f1f96c1145a00d42bb1a59e",
     "date": "2025-03-19",
     "description": "5. Refil purificador",
     "value": 167.08
    },
    {
+    "id": "197a1ae02ff38f4db5a17b5c",
     "date": "2025-03-23",
     "description": "Recarga de gás",
     "value": 514.34
    },
    {
+    "id": "81be00a899e811da4819eae1",
     "date": "2025-03-28",
     "description": "Pagamento solicitado",
     "value": 14000
@@ -336,36 +400,43 @@
   ],
   "credits": [
    {
+    "id": "cabb4a84add5fa39ce158da8",
     "date": "2025-03-04",
     "description": "Repasse reserva CE010 parc. 2",
     "value": 2161.12
    },
    {
+    "id": "2217f20fdf7abb2050fe19b6",
     "date": "2025-03-07",
     "description": "Repasse reserva CE015 parc. 1",
     "value": 4864.13
    },
    {
+    "id": "79a0ff37d77e2e6c85105a91",
     "date": "2025-03-21",
     "description": "Repasse reserva CE016 parc. 1",
     "value": 4653.75
    },
    {
+    "id": "c5573bfadd579956e070b4a2",
     "date": "2025-03-21",
     "description": "Repasse reserva CE017 parc. 1",
     "value": 3091.88
    },
    {
+    "id": "4737ceeba07dfa899188a55f",
     "date": "2025-03-25",
     "description": "Repasse reserva CE014 parc. 1",
     "value": 1198.5
    },
    {
+    "id": "411637baaf30c2d7a31645fc",
     "date": "2025-03-28",
     "description": "Repasse reserva CE013 parc. 3",
     "value": 3024.59
    },
    {
+    "id": "b23c4415fb43af6bf3f70e5c",
     "date": "2025-03-29",
     "description": "Repasse reserva CE012 parc. 3",
     "value": 2046.37
@@ -375,81 +446,97 @@
  "2025-04": {
   "debits": [
    {
+    "id": "6c632bcf41d9e61a1310c2dc",
     "date": "2025-04-02",
     "description": "0. Amenities hóspedes",
     "value": 200.4
    },
    {
+    "id": "232130f7d23ff76de0275ddc",
     "date": "2025-04-04",
     "description": "1. Refil purificador",
     "value": 337.46
    },
    {
+    "id": "11044a43374920128ef619db",
     "date": "2025-04-05",
     "description": "Pag. solicitado Energia",
     "value": 711.89
    },
    {
+    "id": "330080ccdb2ffe150900ff50",
     "date": "2025-04-05",
     "description": "0. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "6c1ad19eda6323a8e0eb685f",
     "date": "2025-04-06",
     "description": "Manutenção ar-condicionado",
     "value": 855.7
    },
    {
+    "id": "ac638db3e92b3697803de61e",
     "date": "2025-04-07",
     "description": "3. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "d7e431215f2ced9f853eba85",
     "date": "2025-04-07",
     "description": "Kit boas-vindas",
     "value": 239.03
    },
    {
+    "id": "9398a6c7827946abbe4af219",
     "date": "2025-04-10",
     "description": "Conta de água",
     "value": 236.49
    },
    {
+    "id": "db06bc7bd7e3ea5f15a2ce03",
     "date": "2025-04-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "1f651e3c759048628ef8f803",
     "date": "2025-04-10",
     "description": "IPTU parcela 3/10",
     "value": 236.4
    },
    {
+    "id": "25fabfdfd53efaafad921c03",
     "date": "2025-04-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "b86febd322a5a0ec4baa561d",
     "date": "2025-04-15",
     "description": "Lavanderia mensal",
     "value": 555.63
    },
    {
+    "id": "95d9046c641e4c106950e988",
     "date": "2025-04-19",
     "description": "Cloro e clarificante",
     "value": 227.54
    },
    {
+    "id": "c90b6526673dd0662598a237",
     "date": "2025-04-26",
     "description": "3. Gás cozinha",
     "value": 503.58
    },
    {
+    "id": "40cb6f1b9b70f617d73a5c8f",
     "date": "2025-04-28",
     "description": "Pagamento solicitado",
     "value": 16000
    },
    {
+    "id": "6f15aefefd1e82a85b4b49c8",
     "date": "2025-04-30",
     "description": "Cesta de café da manhã",
     "value": 186.32
@@ -457,21 +544,25 @@
   ],
   "credits": [
    {
+    "id": "7d2befa14637057f7f68b7df",
     "date": "2025-04-04",
     "description": "Repasse reserva CE014 parc. 2",
     "value": 1797.75
    },
    {
+    "id": "d55cf86e0e9d5df2efb4127b",
     "date": "2025-04-08",
     "description": "Repasse reserva CE020 parc. 1",
     "value": 2596.75
    },
    {
+    "id": "c834ff741670826622009208",
     "date": "2025-04-14",
     "description": "Repasse reserva CE019 parc. 1",
     "value": 6946.63
    },
    {
+    "id": "ae2ca5e5f99063bb7351d730",
     "date": "2025-04-26",
     "description": "Repasse reserva CE018 parc. 1",
     "value": 7363.13
@@ -481,71 +572,85 @@
  "2025-05": {
   "debits": [
    {
+    "id": "35665becefdb4ed987c05396",
     "date": "2025-05-05",
     "description": "4. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "72cf4065cea43d91847f7326",
     "date": "2025-05-05",
     "description": "5. Conserto chuveiro",
     "value": 477.25
    },
    {
+    "id": "c46dc7a5c39fab19b5b836c2",
     "date": "2025-05-07",
     "description": "3. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "7166957cc686de225d34e8ee",
     "date": "2025-05-08",
     "description": "Pag. solicitado Energia",
     "value": 783.25
    },
    {
+    "id": "327d9764533ac1b703dc8a9f",
     "date": "2025-05-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "a478a303e2c7eaa431e4f888",
     "date": "2025-05-10",
     "description": "IPTU parcela 4/10",
     "value": 236.4
    },
    {
+    "id": "e6a5b1ee297c172bd0d5266b",
     "date": "2025-05-11",
     "description": "Pag. solicitado Água",
     "value": 147.88
    },
    {
+    "id": "2b3d203f0c3e45113ae593d2",
     "date": "2025-05-15",
     "description": "Cloro e clarificante",
     "value": 204.85
    },
    {
+    "id": "a4cfae48df08d3c23a662093",
     "date": "2025-05-16",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "5c70efda23b75319e1579b3e",
     "date": "2025-05-16",
     "description": "Manutenção ar-condicionado",
     "value": 695.4
    },
    {
+    "id": "f62a10a320637d97b1aa4c17",
     "date": "2025-05-17",
     "description": "Lavanderia mensal",
     "value": 372
    },
    {
+    "id": "2574c894ff5f6f2f9f8bb869",
     "date": "2025-05-21",
     "description": "Recarga de gás",
     "value": 478.26
    },
    {
+    "id": "5b00cce4e24c727616fe6665",
     "date": "2025-05-28",
     "description": "Pagamento solicitado",
     "value": 18000
    },
    {
+    "id": "951e129f70a77a2722de5480",
     "date": "2025-05-31",
     "description": "Cesta de café da manhã",
     "value": 132.77
@@ -553,11 +658,13 @@
   ],
   "credits": [
    {
+    "id": "ba4f8172a7fc6b173ff1918c",
     "date": "2025-05-05",
     "description": "Repasse reserva CE021 parc. 1",
     "value": 3506.25
    },
    {
+    "id": "ee0c9403179c4de423d69e38",
     "date": "2025-05-27",
     "description": "Repasse reserva CE016 parc. 2",
     "value": 4653.75
@@ -567,81 +674,97 @@
  "2025-06": {
   "debits": [
    {
+    "id": "24046a6d93269159a7e1265a",
     "date": "2025-06-03",
     "description": "2. Produtos piscina",
     "value": 223.99
    },
    {
+    "id": "ec5575ade9b5500d933e0d7e",
     "date": "2025-06-03",
     "description": "2. Pintura muro",
     "value": 870.91
    },
    {
+    "id": "ff7dc832b254d2bd4ba54515",
     "date": "2025-06-05",
     "description": "4. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "4b77057bf33eb554673777e6",
     "date": "2025-06-07",
     "description": "Pag. solicitado Energia",
     "value": 672.84
    },
    {
+    "id": "0d4fef3c723d221c29d69539",
     "date": "2025-06-07",
     "description": "0. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "dc9eff55a3ac130b98a73b02",
     "date": "2025-06-09",
     "description": "Conta de água",
     "value": 171.59
    },
    {
+    "id": "47bbc19ae57530eeea3aa897",
     "date": "2025-06-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "3e0ea8b0ab9de9e9c8dc9733",
     "date": "2025-06-10",
     "description": "IPTU parcela 5/10",
     "value": 236.4
    },
    {
+    "id": "6416904cdd693fd9cab341f1",
     "date": "2025-06-10",
     "description": "Kit boas-vindas",
     "value": 195.17
    },
    {
+    "id": "4605478c295f1bf983190d17",
     "date": "2025-06-12",
     "description": "Botijão P45",
     "value": 485.41
    },
    {
+    "id": "585fd34a304c651b7f1b84b0",
     "date": "2025-06-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "2ff5dc47c285d7aa40e051eb",
     "date": "2025-06-17",
     "description": "Cesta de café da manhã",
     "value": 168.44
    },
    {
+    "id": "78883c8ff9ed5720a940207f",
     "date": "2025-06-19",
     "description": "Lavanderia mensal",
     "value": 807.4
    },
    {
+    "id": "dd922a8ec09a5e1e00e1bbd1",
     "date": "2025-06-23",
     "description": "Dedetização trimestral",
     "value": 255.75
    },
    {
+    "id": "aa37824df35d3a517c2b5bbe",
     "date": "2025-06-28",
     "description": "Repasse aos proprietários",
     "value": 20000
    },
    {
+    "id": "6ec644fb0f58d5523a4c67fe",
     "date": "2025-06-30",
     "description": "Kit boas-vindas",
     "value": 191.26
@@ -649,36 +772,43 @@
   ],
   "credits": [
    {
+    "id": "b3a5992ca74e22aac5542c5e",
     "date": "2025-06-07",
     "description": "Repasse reserva CE015 parc. 2",
     "value": 4864.12
    },
    {
+    "id": "8e5fdd71ec00f002f7085cd7",
     "date": "2025-06-11",
     "description": "Repasse reserva CE020 parc. 2",
     "value": 3895.13
    },
    {
+    "id": "aec7c8faada98f03466e73ed",
     "date": "2025-06-12",
     "description": "Repasse reserva CE017 parc. 2",
     "value": 3091.87
    },
    {
+    "id": "43648fc84c469c0cb55e143d",
     "date": "2025-06-13",
     "description": "Repasse reserva CE024 parc. 1",
     "value": 4169.25
    },
    {
+    "id": "542d66e8168ba10fb6975a72",
     "date": "2025-06-22",
     "description": "Repasse reserva CE026 parc. 1",
     "value": 1186.6
    },
    {
+    "id": "4c9e3fb4e2e5ee2d90c5d369",
     "date": "2025-06-29",
     "description": "Repasse reserva CE018 parc. 2",
     "value": 7363.12
    },
    {
+    "id": "e4478da8ed44b846a8c362ee",
     "date": "2025-06-30",
     "description": "Repasse reserva CE022 parc. 1",
     "value": 1765.88
@@ -688,86 +818,103 @@
  "2025-07": {
   "debits": [
    {
+    "id": "f771f2c01357ea2ca90ff026",
     "date": "2025-07-01",
     "description": "6. Férias caseiro",
     "value": 2866.67
    },
    {
+    "id": "bbb01375b9a0020271661814",
     "date": "2025-07-04",
     "description": "Botijão P45",
     "value": 445.28
    },
    {
+    "id": "cf29844dc82412ba48af3eea",
     "date": "2025-07-05",
     "description": "4. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "c3daa8e75945768a8218357a",
     "date": "2025-07-06",
     "description": "Pag. solicitado Energia",
     "value": 682.97
    },
    {
+    "id": "70ebba30763fb85e02bf4297",
     "date": "2025-07-07",
     "description": "4. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "2aca2eafc52902b8b2352931",
     "date": "2025-07-08",
     "description": "Pag. solicitado Água",
     "value": 251.82
    },
    {
+    "id": "dcfb44ea75c1236e7fc5c045",
     "date": "2025-07-09",
     "description": "Cesta de café da manhã",
     "value": 126.64
    },
    {
+    "id": "d8d686a6e76039388606c029",
     "date": "2025-07-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "fa781aa11be363b786c4df78",
     "date": "2025-07-10",
     "description": "0. Produtos piscina",
     "value": 206.06
    },
    {
+    "id": "dc6e810b5498597310a3030f",
     "date": "2025-07-10",
     "description": "IPTU parcela 6/10",
     "value": 236.4
    },
    {
+    "id": "97adee3a06c07597e0c974c5",
     "date": "2025-07-11",
     "description": "Manutenção ar-condicionado",
     "value": 581.21
    },
    {
+    "id": "69b7ad48744803e7010cc316",
     "date": "2025-07-15",
     "description": "Recarga de gás",
     "value": 449.42
    },
    {
+    "id": "afd3820f16fd328402083653",
     "date": "2025-07-16",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "bc5a74aa13c11c5db42b7de6",
     "date": "2025-07-19",
     "description": "Kit boas-vindas",
     "value": 135.47
    },
    {
+    "id": "279bfec7c804940abee2c9b0",
     "date": "2025-07-20",
     "description": "Lavanderia mensal",
     "value": 759.85
    },
    {
+    "id": "9c61f37771e7ce619ffea735",
     "date": "2025-07-20",
     "description": "Diarista extra feriado",
     "value": 613.77
    },
    {
+    "id": "2bce86ccaac49451665c750c",
     "date": "2025-07-28",
     "description": "Pagamento solicitado",
     "value": 14000
@@ -775,26 +922,31 @@
   ],
   "credits": [
    {
+    "id": "f8f0740b44fd05fda6078b02",
     "date": "2025-07-15",
     "description": "Repasse reserva CE019 parc. 2",
     "value": 6946.62
    },
    {
+    "id": "46c57ef091e0de701642251d",
     "date": "2025-07-18",
     "description": "Repasse reserva CE020 parc. 3",
     "value": 6491.87
    },
    {
+    "id": "a79e8d29ba95fe29caecabbf",
     "date": "2025-07-18",
     "description": "Repasse reserva CE028 parc. 1",
     "value": 1313.25
    },
    {
+    "id": "ce8496e2fa4d7c9ab05f5ea0",
     "date": "2025-07-22",
     "description": "Repasse reserva CE021 parc. 2",
     "value": 3506.25
    },
    {
+    "id": "1288e5a07ba17cf6ab864707",
     "date": "2025-07-26",
     "description": "Repasse reserva CE023 parc. 1",
     "value": 5042.63
@@ -804,86 +956,103 @@
  "2025-08": {
   "debits": [
    {
+    "id": "bd73cd683bd2611964d48db4",
     "date": "2025-08-02",
     "description": "Kit boas-vindas",
     "value": 198.54
    },
    {
+    "id": "31e18f56f60545374e254458",
     "date": "2025-08-03",
     "description": "Dedetização trimestral",
     "value": 898.64
    },
    {
+    "id": "394e9d5a8bef441d620813cc",
     "date": "2025-08-05",
     "description": "6. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "e0712d0075e37b00042b363c",
     "date": "2025-08-06",
     "description": "2. Energia",
     "value": 707.11
    },
    {
+    "id": "f9f29ecba24d95c75c0d77dc",
     "date": "2025-08-07",
     "description": "2. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "1f0fe048613cc1af266ee2db",
     "date": "2025-08-10",
     "description": "2. Saneamento",
     "value": 182.37
    },
    {
+    "id": "d4c2fd6fb79fd9e991fc427a",
     "date": "2025-08-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "8af7f6df1c32238f298c53e4",
     "date": "2025-08-10",
     "description": "5. Produtos piscina",
     "value": 165.38
    },
    {
+    "id": "0f616d03db1922eebb9f8fbe",
     "date": "2025-08-10",
     "description": "IPTU parcela 7/10",
     "value": 236.4
    },
    {
+    "id": "88503797723df1494f8952de",
     "date": "2025-08-10",
     "description": "0. Pintura muro",
     "value": 362.86
    },
    {
+    "id": "24caf19cab7db6ff0c2c5167",
     "date": "2025-08-12",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "953a5385eb894e44a8055511",
     "date": "2025-08-12",
     "description": "Kit boas-vindas",
     "value": 229.54
    },
    {
+    "id": "83f95514c200af13b35cd5ce",
     "date": "2025-08-20",
     "description": "Botijão P45",
     "value": 485.01
    },
    {
+    "id": "d87a7b3936fec3a7dd509f21",
     "date": "2025-08-23",
     "description": "Lavanderia mensal",
     "value": 539.71
    },
    {
+    "id": "9d9cb78200ef9858487906bb",
     "date": "2025-08-26",
     "description": "Jogo de lençóis",
     "value": 231.02
    },
    {
+    "id": "a51dafbdc2ccf5ec6e5d31f1",
     "date": "2025-08-28",
     "description": "Repasse aos proprietários",
     "value": 14000
    },
    {
+    "id": "b7aae6927270173d49110296",
     "date": "2025-08-31",
     "description": "Kit boas-vindas",
     "value": 168.87
@@ -891,31 +1060,37 @@
   ],
   "credits": [
    {
+    "id": "1fb2ba8076e76fd72527cbc1",
     "date": "2025-08-10",
     "description": "Repasse reserva CE022 parc. 2",
     "value": 1765.87
    },
    {
+    "id": "dd73888d74b9d89516d6fa6b",
     "date": "2025-08-12",
     "description": "Repasse reserva CE025 parc. 1",
     "value": 951.15
    },
    {
+    "id": "e2863a4a89cea414b759c766",
     "date": "2025-08-23",
     "description": "Repasse reserva CE025 parc. 2",
     "value": 1426.73
    },
    {
+    "id": "94d4f5ff56d0c0c2753d4255",
     "date": "2025-08-25",
     "description": "Repasse reserva CE026 parc. 2",
     "value": 1779.9
    },
    {
+    "id": "6241c37d0e83e7affb9f7b90",
     "date": "2025-08-27",
     "description": "Repasse reserva CE027 parc. 1",
     "value": 3219.38
    },
    {
+    "id": "2b841a4290bd263b81a67cf6",
     "date": "2025-08-29",
     "description": "Repasse reserva CE023 parc. 2",
     "value": 5042.62
@@ -925,71 +1100,85 @@
  "2025-09": {
   "debits": [
    {
+    "id": "86412d29154ed9162af39307",
     "date": "2025-09-05",
     "description": "5. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "9e988828e2a77e67278bd3f6",
     "date": "2025-09-06",
     "description": "Pag. solicitado Energia",
     "value": 550.41
    },
    {
+    "id": "e8ffe6e5dc8b92324b132a6c",
     "date": "2025-09-07",
     "description": "0. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "4204554db24b0e8458378e6c",
     "date": "2025-09-09",
     "description": "6. Saneamento",
     "value": 212.29
    },
    {
+    "id": "993b715e56a526e2b5b8e21d",
     "date": "2025-09-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "471f68ad6b7729e81bc02a28",
     "date": "2025-09-10",
     "description": "IPTU parcela 8/10",
     "value": 236.4
    },
    {
+    "id": "77d27cbdbc981e6842a0285d",
     "date": "2025-09-11",
     "description": "Kit boas-vindas",
     "value": 121.69
    },
    {
+    "id": "38473f41009e4363b81f3083",
     "date": "2025-09-11",
     "description": "Diversos",
     "value": 75.55
    },
    {
+    "id": "7c0a3ec7cf9a3f5b8aad21ec",
     "date": "2025-09-13",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "8c21c35ff291e30ac3677a25",
     "date": "2025-09-14",
     "description": "1. Gás cozinha",
     "value": 460.74
    },
    {
+    "id": "7a5f3a80e60ee48d31bed41c",
     "date": "2025-09-17",
     "description": "Cloro e clarificante",
     "value": 257.45
    },
    {
+    "id": "bb315026b8045c1ab023c82c",
     "date": "2025-09-18",
     "description": "Lavanderia mensal",
     "value": 624.49
    },
    {
+    "id": "4da425251cbc7fdcfdc561d8",
     "date": "2025-09-18",
     "description": "5. Conserto chuveiro",
     "value": 823.26
    },
    {
+    "id": "b005d6d6a2db06c15de2ad41",
     "date": "2025-09-28",
     "description": "Repasse aos proprietários",
     "value": 14000
@@ -997,26 +1186,31 @@
   ],
   "credits": [
    {
+    "id": "efe7f64a78954c2050ebc8da",
     "date": "2025-09-15",
     "description": "Repasse reserva CE028 parc. 2",
     "value": 1313.25
    },
    {
+    "id": "5be5df0cba650f5b1c8883f4",
     "date": "2025-09-18",
     "description": "Repasse reserva CE030 parc. 1",
     "value": 5131.88
    },
    {
+    "id": "b35146a32604b00e4dc8ed58",
     "date": "2025-09-19",
     "description": "Repasse reserva CE032 parc. 1",
     "value": 10251
    },
    {
+    "id": "3218f1658412c869c7065d52",
     "date": "2025-09-26",
     "description": "Repasse reserva CE034 parc. 1",
     "value": 2307.75
    },
    {
+    "id": "0d55d84300a89341e2e514dd",
     "date": "2025-09-30",
     "description": "Repasse reserva CE035 parc. 1",
     "value": 5210.5
@@ -1026,71 +1220,85 @@
  "2025-10": {
   "debits": [
    {
+    "id": "2ec71075f7345c3a02870b84",
     "date": "2025-10-01",
     "description": "0. Amenities hóspedes",
     "value": 230.31
    },
    {
+    "id": "939a0171df9c03aee664b9db",
     "date": "2025-10-03",
     "description": "Eletricista - troca disjuntor",
     "value": 696.03
    },
    {
+    "id": "bdc1114e44e96ca08a068c20",
     "date": "2025-10-05",
     "description": "0. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "dd4327cbe680f8942e5fc76f",
     "date": "2025-10-06",
     "description": "Cesta de café da manhã",
     "value": 178.66
    },
    {
+    "id": "45da9e8407955700e8b10bd5",
     "date": "2025-10-07",
     "description": "4. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "5c927d62616ed4157fa5433c",
     "date": "2025-10-08",
     "description": "Pag. solicitado Energia",
     "value": 780.25
    },
    {
+    "id": "1120e9bdc333044f5f65652d",
     "date": "2025-10-08",
     "description": "5. Saneamento",
     "value": 184.58
    },
    {
+    "id": "0e53dce2c8fa1cafaa53ae3b",
     "date": "2025-10-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "57a053bceddf4dd06d048c9d",
     "date": "2025-10-10",
     "description": "IPTU parcela 9/10",
     "value": 236.4
    },
    {
+    "id": "d975ad5d49a4a736378a0696",
     "date": "2025-10-13",
     "description": "5. Gás cozinha",
     "value": 513.86
    },
    {
+    "id": "6029f719afe71f05cb0b01ab",
     "date": "2025-10-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "93fa24c05e11fbc2e0920be0",
     "date": "2025-10-15",
     "description": "6. Produtos piscina",
     "value": 246.13
    },
    {
+    "id": "c5142da3bb4e3c394e3fdb3b",
     "date": "2025-10-21",
     "description": "Lavanderia mensal",
     "value": 505.06
    },
    {
+    "id": "f039d63729937eb260901fc5",
     "date": "2025-10-28",
     "description": "Repasse aos proprietários",
     "value": 18000
@@ -1098,21 +1306,25 @@
   ],
   "credits": [
    {
+    "id": "5ddac0dd788397d4bf0fa329",
     "date": "2025-10-01",
     "description": "Repasse reserva CE025 parc. 3",
     "value": 2377.87
    },
    {
+    "id": "de5bed6d0f5567420b8ad672",
     "date": "2025-10-05",
     "description": "Repasse reserva CE026 parc. 3",
     "value": 2966.5
    },
    {
+    "id": "64a060ede6c6b2abfe069bc1",
     "date": "2025-10-10",
     "description": "Repasse reserva CE029 parc. 1",
     "value": 2578.05
    },
    {
+    "id": "5d6ef455a6ba4315fd0ede09",
     "date": "2025-10-29",
     "description": "Repasse reserva CE028 parc. 3",
     "value": 1313.25
@@ -1122,91 +1334,109 @@
  "2025-11": {
   "debits": [
    {
+    "id": "864e4825a157db04bb1cbe6a",
     "date": "2025-11-01",
     "description": "Cesta de café da manhã",
     "value": 166.86
    },
    {
+    "id": "aa11078b9c7e2184961d4da9",
     "date": "2025-11-05",
     "description": "4. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "a6f0c8456d48cb5edfb5bed7",
     "date": "2025-11-07",
     "description": "0. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "172e4de5c7d34179db4f7b13",
     "date": "2025-11-07",
     "description": "Kit boas-vindas",
     "value": 134.97
    },
    {
+    "id": "1dd967291df90be6bad37685",
     "date": "2025-11-08",
     "description": "2. Energia",
     "value": 561.5
    },
    {
+    "id": "9be9e657a85905d7019d5ac7",
     "date": "2025-11-08",
     "description": "Pag. solicitado Água",
     "value": 183.3
    },
    {
+    "id": "15145f8c0cbd69ba4fb6d3a9",
     "date": "2025-11-09",
     "description": "Manutenção ar-condicionado",
     "value": 823.65
    },
    {
+    "id": "7aade8066a8d46727edd6d9c",
     "date": "2025-11-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "1bc7c2045bf09042aa4f2cbc",
     "date": "2025-11-10",
     "description": "IPTU parcela 10/10",
     "value": 236.4
    },
    {
+    "id": "cd6547dccd6d69395fc9f87a",
     "date": "2025-11-11",
     "description": "3. Gás cozinha",
     "value": 494.86
    },
    {
+    "id": "de1c892ef9a3be6e7f7f8fa4",
     "date": "2025-11-13",
     "description": "3. Produtos piscina",
     "value": 169.84
    },
    {
+    "id": "05fb19975603e7f5e93f65e9",
     "date": "2025-11-13",
     "description": "Diversos",
     "value": 81.95
    },
    {
+    "id": "700e3316ce118724d6d697e8",
     "date": "2025-11-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "e383153d9343d9f16292dd39",
     "date": "2025-11-14",
     "description": "Kit boas-vindas",
     "value": 146.87
    },
    {
+    "id": "4b6e4a5a4d60defc3ef02fe8",
     "date": "2025-11-22",
     "description": "Lavanderia mensal",
     "value": 830.63
    },
    {
+    "id": "6cd7a4a037ab51156141d32c",
     "date": "2025-11-23",
     "description": "Eletricista - troca disjuntor",
     "value": 639.41
    },
    {
+    "id": "c4ab072d76f102a2c8fe6b52",
     "date": "2025-11-28",
     "description": "Pagamento solicitado",
     "value": 14000
    },
    {
+    "id": "c8240383b2d1546be0627a48",
     "date": "2025-11-30",
     "description": "3. Amenities hóspedes",
     "value": 214.79
@@ -1214,61 +1444,73 @@
   ],
   "credits": [
    {
+    "id": "223697f92614ec1b06019efa",
     "date": "2025-11-05",
     "description": "Repasse reserva CE038 parc. 1",
     "value": 5408.13
    },
    {
+    "id": "4bad21a7711c320f3750e965",
     "date": "2025-11-07",
     "description": "Repasse reserva CE033 parc. 1",
     "value": 3828.4
    },
    {
+    "id": "602ce33a872fa51432223100",
     "date": "2025-11-11",
     "description": "Repasse reserva CE027 parc. 2",
     "value": 3219.37
    },
    {
+    "id": "4a7f00ad86ff9cab1256a819",
     "date": "2025-11-11",
     "description": "Repasse reserva CE039 parc. 1",
     "value": 3907.88
    },
    {
+    "id": "bc7b3ca8ce831cfbacf31bc5",
     "date": "2025-11-12",
     "description": "Repasse reserva CE031 parc. 1",
     "value": 5538.6
    },
    {
+    "id": "ae334d3ca71865f52e2f20c4",
     "date": "2025-11-13",
     "description": "Repasse reserva CE031 parc. 2",
     "value": 8307.9
    },
    {
+    "id": "fafa18991208398ce4c8128c",
     "date": "2025-11-13",
     "description": "Repasse reserva CE040 parc. 1",
     "value": 5663.13
    },
    {
+    "id": "6c1b9f615967ccd630d0d8a5",
     "date": "2025-11-15",
     "description": "Repasse reserva CE037 parc. 1",
     "value": 2993.7
    },
    {
+    "id": "731528c890b6f74cd75d804f",
     "date": "2025-11-16",
     "description": "Repasse reserva CE030 parc. 2",
     "value": 5131.87
    },
    {
+    "id": "e05eae90aa811c3245be4fc3",
     "date": "2025-11-18",
     "description": "Repasse reserva CE029 parc. 2",
     "value": 6015.45
    },
    {
+    "id": "868dd0289d50c4ef5cffc1ea",
     "date": "2025-11-22",
     "description": "Repasse reserva CE034 parc. 2",
     "value": 3461.63
    },
    {
+    "id": "e3ff6998a222c86eab3e0f91",
     "date": "2025-11-27",
     "description": "Repasse reserva CE044 parc. 1",
     "value": 5191.38
@@ -1278,96 +1520,115 @@
  "2025-12": {
   "debits": [
    {
+    "id": "add80fbed62f9b07f06d642a",
     "date": "2025-12-05",
     "description": "5. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "a73da860c5753dcea4316a0e",
     "date": "2025-12-06",
     "description": "6. Energia",
     "value": 1315.37
    },
    {
+    "id": "8cfe37a62b4885422f75c4d1",
     "date": "2025-12-07",
     "description": "6. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "7bdda764d5f8361e2b665c09",
     "date": "2025-12-07",
     "description": "Cesta de café da manhã",
     "value": 236.77
    },
    {
+    "id": "9a494f887b0967ae0bbe737f",
     "date": "2025-12-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "618d3b4fbcba0ff03bc0c2bd",
     "date": "2025-12-12",
     "description": "Pag. solicitado Água",
     "value": 254.33
    },
    {
+    "id": "998e81e45973cea624fba07a",
     "date": "2025-12-12",
     "description": "Manutenção ar-condicionado",
     "value": 645.36
    },
    {
+    "id": "7a7c8e9f82b43eea0ead7489",
     "date": "2025-12-14",
     "description": "Cloro e clarificante",
     "value": 446.87
    },
    {
+    "id": "b285bbf2892545e027a1312b",
     "date": "2025-12-16",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "9613e80df9f08af028fba28b",
     "date": "2025-12-17",
     "description": "Cesta de café da manhã",
     "value": 179.08
    },
    {
+    "id": "5e64a33cbe9f804f3de631fd",
     "date": "2025-12-18",
     "description": "1. Gás cozinha",
     "value": 443.61
    },
    {
+    "id": "e4c0f14bf32cf37e91252efa",
     "date": "2025-12-18",
     "description": "3. Décimo terceiro caseiro",
     "value": 2150
    },
    {
+    "id": "433e7a47a372d10e51617012",
     "date": "2025-12-21",
     "description": "Eletricista - troca disjuntor",
     "value": 818.2
    },
    {
+    "id": "8969a490dbaf2cf42380daa9",
     "date": "2025-12-24",
     "description": "Lavanderia mensal",
     "value": 1077.29
    },
    {
+    "id": "8dfe3959b46a683a134c957c",
     "date": "2025-12-24",
     "description": "Botijão P45",
     "value": 477.68
    },
    {
+    "id": "97cc950b4f1d91218a663bee",
     "date": "2025-12-24",
     "description": "Cesta de café da manhã",
     "value": 182.85
    },
    {
+    "id": "aee35040283fa6e27fffbcee",
     "date": "2025-12-27",
     "description": "Diarista extra feriado",
     "value": 695.23
    },
    {
+    "id": "64eb5c47a0100e5c29ddaa8c",
     "date": "2025-12-28",
     "description": "Repasse aos proprietários",
     "value": 18000
    },
    {
+    "id": "870e25d5592cb19dcf51aee9",
     "date": "2025-12-31",
     "description": "Kit boas-vindas",
     "value": 158.14
@@ -1375,31 +1636,37 @@
   ],
   "credits": [
    {
+    "id": "9fe9bb9ef1a095fe1488f6eb",
     "date": "2025-12-02",
     "description": "Repasse reserva CE033 parc. 2",
     "value": 5742.6
    },
    {
+    "id": "7d2123be8331f8bddd7d4f61",
     "date": "2025-12-07",
     "description": "Repasse reserva CE036 parc. 1",
     "value": 6974.25
    },
    {
+    "id": "421a265f7f7e9c3e3e2a4484",
     "date": "2025-12-20",
     "description": "Repasse reserva CE043 parc. 1",
     "value": 5967
    },
    {
+    "id": "a5728a5de8307b5208a44e28",
     "date": "2025-12-21",
     "description": "Repasse reserva CE041 parc. 1",
     "value": 2719.15
    },
    {
+    "id": "92be9c4e3da61a7bc4dfb21f",
     "date": "2025-12-25",
     "description": "Repasse reserva CE042 parc. 1",
     "value": 2071.88
    },
    {
+    "id": "8e4c4b9fc4f995429488ca75",
     "date": "2025-12-31",
     "description": "Repasse reserva CE034 parc. 3",
     "value": 5769.37
@@ -1409,86 +1676,103 @@
  "2026-01": {
   "debits": [
    {
+    "id": "9d6bed0673546f7cc5b2332b",
     "date": "2026-01-05",
     "description": "6. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "8fe7f8c6f8cac237d0ab5e45",
     "date": "2026-01-07",
     "description": "2. Energia",
     "value": 1428.95
    },
    {
+    "id": "015471c625266a1be9c2abcd",
     "date": "2026-01-07",
     "description": "2. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "4356dd1319b9ec4e5927a6cf",
     "date": "2026-01-08",
     "description": "Cesta de café da manhã",
     "value": 188.79
    },
    {
+    "id": "84cb858088aa5111325e5af9",
     "date": "2026-01-09",
     "description": "Pag. solicitado Água",
     "value": 215.4
    },
    {
+    "id": "ba06500d607a46811e4e46f5",
     "date": "2026-01-09",
     "description": "2. Gás cozinha",
     "value": 450.68
    },
    {
+    "id": "728a6480731cf618f9e0965d",
     "date": "2026-01-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "476e0e15ec4f33d501d23f26",
     "date": "2026-01-10",
     "description": "Eletricista - troca disjuntor",
     "value": 652.85
    },
    {
+    "id": "6f6313a161b4bc0f8fb7c764",
     "date": "2026-01-12",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "557bea20a47b871609b1126a",
     "date": "2026-01-13",
     "description": "5. Amenities hóspedes",
     "value": 198.96
    },
    {
+    "id": "8a08d6f99962a70d3c03502b",
     "date": "2026-01-17",
     "description": "0. Produtos piscina",
     "value": 513.71
    },
    {
+    "id": "57b3262321d3f00271a296b0",
     "date": "2026-01-20",
     "description": "Recarga de gás",
     "value": 482.82
    },
    {
+    "id": "9d938017af8eab37e7737768",
     "date": "2026-01-21",
     "description": "Lavanderia mensal",
     "value": 831.52
    },
    {
+    "id": "654a3ed0e37c726ac92b17de",
     "date": "2026-01-23",
     "description": "Cesta de café da manhã",
     "value": 210.34
    },
    {
+    "id": "5573c69bb4dabf9316317a3c",
     "date": "2026-01-25",
     "description": "2. Diárias camareira",
     "value": 642.44
    },
    {
+    "id": "ce2ad5fa60af4e68b4c4148b",
     "date": "2026-01-28",
     "description": "Repasse aos proprietários",
     "value": 20000
    },
    {
+    "id": "af87dc9d4a752a5a136d843a",
     "date": "2026-01-31",
     "description": "2. Amenities hóspedes",
     "value": 150.92
@@ -1496,36 +1780,43 @@
   ],
   "credits": [
    {
+    "id": "258000b29c9d24f67f14808e",
     "date": "2026-01-08",
     "description": "Repasse reserva CE035 parc. 2",
     "value": 5210.5
    },
    {
+    "id": "a3ab4eb3b329f6162c69cfda",
     "date": "2026-01-13",
     "description": "Repasse reserva CE041 parc. 2",
     "value": 4078.73
    },
    {
+    "id": "0880d8e7dd77d968873bf4b7",
     "date": "2026-01-21",
     "description": "Repasse reserva CE036 parc. 2",
     "value": 6974.25
    },
    {
+    "id": "bee39e3215ee95a2cd46eb15",
     "date": "2026-01-27",
     "description": "Repasse reserva CE037 parc. 2",
     "value": 6985.3
    },
    {
+    "id": "f86706dba2c53a50423b00b1",
     "date": "2026-01-28",
     "description": "Repasse reserva CE038 parc. 2",
     "value": 5408.12
    },
    {
+    "id": "d9b02e6a18a4eb1996a595cc",
     "date": "2026-01-28",
     "description": "Repasse reserva CE040 parc. 2",
     "value": 5663.12
    },
    {
+    "id": "25d6ec88a6cfcf1921f0f2ef",
     "date": "2026-01-31",
     "description": "Repasse reserva CE046 parc. 1",
     "value": 4879
@@ -1535,91 +1826,109 @@
  "2026-02": {
   "debits": [
    {
+    "id": "e6afd63ea8e56203f4ff0edb",
     "date": "2026-02-02",
     "description": "Botijão P45",
     "value": 462.35
    },
    {
+    "id": "abdd4b6a6de0dce153f93101",
     "date": "2026-02-05",
     "description": "4. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "d2fffa9e5f174bf6036f2a85",
     "date": "2026-02-07",
     "description": "Conta de energia",
     "value": 1143.09
    },
    {
+    "id": "12d8a20e548e6f39c73d1345",
     "date": "2026-02-07",
     "description": "1. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "95b0563d29a8a4b9b38478ed",
     "date": "2026-02-07",
     "description": "Kit boas-vindas",
     "value": 233.17
    },
    {
+    "id": "c5fe20fc816e8141caa636c8",
     "date": "2026-02-09",
     "description": "Conta de água",
     "value": 141.64
    },
    {
+    "id": "d84744d9bd052617a47ba511",
     "date": "2026-02-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "d39b1bb2f201238ebce7900c",
     "date": "2026-02-10",
     "description": "Cloro e clarificante",
     "value": 485.72
    },
    {
+    "id": "ea233be01076dfb03fb7b4d8",
     "date": "2026-02-10",
     "description": "IPTU parcela 1/10",
     "value": 236.4
    },
    {
+    "id": "b2704a2f48eef0c5a5fb9f31",
     "date": "2026-02-11",
     "description": "Cesta de café da manhã",
     "value": 153.35
    },
    {
+    "id": "cf63693f113965bfaed2e21d",
     "date": "2026-02-11",
     "description": "Reparo hidráulico banheiro",
     "value": 531.36
    },
    {
+    "id": "90c0a8d10925b0e5f16adffc",
     "date": "2026-02-13",
     "description": "Botijão P45",
     "value": 513.96
    },
    {
+    "id": "ccb56458cfc57d25a2a4f6ef",
     "date": "2026-02-15",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "c794471439a1ad54c59d599f",
     "date": "2026-02-17",
     "description": "Lavanderia mensal",
     "value": 893.25
    },
    {
+    "id": "01de18bbc4f88e9138e6c7e8",
     "date": "2026-02-20",
     "description": "2. Amenities hóspedes",
     "value": 172.01
    },
    {
+    "id": "e520e70a5db1f3c3cf453d8a",
     "date": "2026-02-23",
     "description": "0. Diárias camareira",
     "value": 684.53
    },
    {
+    "id": "03f686fa783e3265f3cfd4b4",
     "date": "2026-02-25",
     "description": "Reparo hidráulico banheiro",
     "value": 811.65
    },
    {
+    "id": "80d3d909f4c9ce5d38ddef7c",
     "date": "2026-02-28",
     "description": "Pagamento solicitado",
     "value": 16000
@@ -1627,16 +1936,19 @@
   ],
   "credits": [
    {
+    "id": "88d27cdfa5cf25289425402a",
     "date": "2026-02-05",
     "description": "Repasse reserva CE039 parc. 2",
     "value": 3907.87
    },
    {
+    "id": "1c3e8760e58b492ff8afb486",
     "date": "2026-02-20",
     "description": "Repasse reserva CE048 parc. 1",
     "value": 1725.5
    },
    {
+    "id": "9c8b0b2c01b551603a80e28c",
     "date": "2026-02-23",
     "description": "Repasse reserva CE041 parc. 3",
     "value": 6797.87
@@ -1646,76 +1958,91 @@
  "2026-03": {
   "debits": [
    {
+    "id": "6db476771b63be50bfdcbd0f",
     "date": "2026-03-03",
     "description": "3. Amenities hóspedes",
     "value": 221.48
    },
    {
+    "id": "ce7bf457ca06c75ace136339",
     "date": "2026-03-05",
     "description": "Conta de energia",
     "value": 1280.58
    },
    {
+    "id": "8b6a39ba74b68667f0912384",
     "date": "2026-03-05",
     "description": "2. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "07349742310e89779caa90a0",
     "date": "2026-03-05",
     "description": "1. Gás cozinha",
     "value": 463.37
    },
    {
+    "id": "b35c24a225c2e5a769f59f6b",
     "date": "2026-03-07",
     "description": "2. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "9d2227175c40095817631d72",
     "date": "2026-03-08",
     "description": "Eletricista - troca disjuntor",
     "value": 754.07
    },
    {
+    "id": "0f41f3a1dd0c5cf58fc107eb",
     "date": "2026-03-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "9034d91f264920cb0a716135",
     "date": "2026-03-10",
     "description": "IPTU parcela 2/10",
     "value": 236.4
    },
    {
+    "id": "6d7ab162795a0750a4aa80b6",
     "date": "2026-03-10",
     "description": "Cesta de café da manhã",
     "value": 216.75
    },
    {
+    "id": "8eebe304018e9e754f7b8be9",
     "date": "2026-03-11",
     "description": "4. Saneamento",
     "value": 148.65
    },
    {
+    "id": "18c197e0985bed7a02f7b4b3",
     "date": "2026-03-13",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "875a9917b150ad0ebcc2163a",
     "date": "2026-03-16",
     "description": "Cesta de café da manhã",
     "value": 182.29
    },
    {
+    "id": "b8db1637a97b618be5b07998",
     "date": "2026-03-17",
     "description": "4. Produtos piscina",
     "value": 458.33
    },
    {
+    "id": "81eb259458555c38bc3f283e",
     "date": "2026-03-19",
     "description": "Lavanderia mensal",
     "value": 686.53
    },
    {
+    "id": "2e21cfe3ea59a90f9c77d822",
     "date": "2026-03-28",
     "description": "Pagamento solicitado",
     "value": 14000
@@ -1723,26 +2050,31 @@
   ],
   "credits": [
    {
+    "id": "402f786a032ed1317732ce36",
     "date": "2026-03-06",
     "description": "Repasse reserva CE045 parc. 1",
     "value": 2263.13
    },
    {
+    "id": "f8b6787581b1c0933bdec798",
     "date": "2026-03-11",
     "description": "Repasse reserva CE042 parc. 2",
     "value": 4834.37
    },
    {
+    "id": "4ec712d2bc1951818a01aaaa",
     "date": "2026-03-11",
     "description": "Repasse reserva CE047 parc. 1",
     "value": 2252.5
    },
    {
+    "id": "e72b6ae274799af4672e252f",
     "date": "2026-03-22",
     "description": "Repasse reserva CE044 parc. 2",
     "value": 5191.37
    },
    {
+    "id": "53efbfecb5b0c18fe6f17e21",
     "date": "2026-03-30",
     "description": "Repasse reserva CE051 parc. 1",
     "value": 3105.9
@@ -1752,76 +2084,91 @@
  "2026-04": {
   "debits": [
    {
+    "id": "f557f5c83ab717e788d6718b",
     "date": "2026-04-03",
     "description": "Kit boas-vindas",
     "value": 198.85
    },
    {
+    "id": "2531a208f09709a33437cfde",
     "date": "2026-04-05",
     "description": "5. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "71951d9b12208c492a4b60ef",
     "date": "2026-04-06",
     "description": "0. Energia",
     "value": 677.57
    },
    {
+    "id": "9395e1571aa519ec46089e2b",
     "date": "2026-04-07",
     "description": "5. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "6bc8884e0b8136d1aeceb6cd",
     "date": "2026-04-09",
     "description": "Cesta de café da manhã",
     "value": 210.69
    },
    {
+    "id": "f4473254ce482c72049956f7",
     "date": "2026-04-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "94fbff46c16311c4e7e1edb4",
     "date": "2026-04-10",
     "description": "IPTU parcela 3/10",
     "value": 236.4
    },
    {
+    "id": "8ffed2e4f307070d62e2cede",
     "date": "2026-04-11",
     "description": "5. Saneamento",
     "value": 193.26
    },
    {
+    "id": "5de70deaa772560a72d56f50",
     "date": "2026-04-11",
     "description": "Toalhas de banho",
     "value": 399.53
    },
    {
+    "id": "5d32a29272beb98571b7116b",
     "date": "2026-04-13",
     "description": "Cloro e clarificante",
     "value": 206.68
    },
    {
+    "id": "2e6319590836013109746cfb",
     "date": "2026-04-13",
     "description": "Manutenção ar-condicionado",
     "value": 536.93
    },
    {
+    "id": "91dcc6d6066cea5fac41b797",
     "date": "2026-04-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "535ea127551978f458b1b2d0",
     "date": "2026-04-14",
     "description": "Recarga de gás",
     "value": 450.05
    },
    {
+    "id": "01b39925a3c26ce838e72e39",
     "date": "2026-04-19",
     "description": "Lavanderia mensal",
     "value": 521.36
    },
    {
+    "id": "94ed822e481bf27fe70c50ea",
     "date": "2026-04-28",
     "description": "Repasse aos proprietários",
     "value": 16000
@@ -1829,21 +2176,25 @@
   ],
   "credits": [
    {
+    "id": "2d0f9496fe3cecb37048f4d7",
     "date": "2026-04-07",
     "description": "Repasse reserva CE045 parc. 2",
     "value": 5280.62
    },
    {
+    "id": "2e61ecfbd69fe739ab8f1ea3",
     "date": "2026-04-15",
     "description": "Repasse reserva CE048 parc. 2",
     "value": 2588.25
    },
    {
+    "id": "22f4f8821485bf925807be7e",
     "date": "2026-04-21",
     "description": "Repasse reserva CE050 parc. 2",
     "value": 2965.08
    },
    {
+    "id": "967f81be3c71944aeb6751b0",
     "date": "2026-04-27",
     "description": "Repasse reserva CE056 parc. 1",
     "value": 3859
@@ -1853,71 +2204,85 @@
  "2026-05": {
   "debits": [
    {
+    "id": "b615caa2dfd6f01c3492ce29",
     "date": "2026-05-02",
     "description": "Kit boas-vindas",
     "value": 126.14
    },
    {
+    "id": "618ebf53b3ba2380b1832d12",
     "date": "2026-05-05",
     "description": "0. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "b856444e9a19f75e1c7507f3",
     "date": "2026-05-06",
     "description": "Conta de energia",
     "value": 755.52
    },
    {
+    "id": "ab8f91ff647eff3e0518c16c",
     "date": "2026-05-06",
     "description": "4. Gás cozinha",
     "value": 444.29
    },
    {
+    "id": "2cddf89f9f9bf2c48efccc55",
     "date": "2026-05-07",
     "description": "5. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "31115058af8dfb66461fc383",
     "date": "2026-05-07",
     "description": "6. Produtos piscina",
     "value": 222.24
    },
    {
+    "id": "1a4d53aa26ed57650fd4085a",
     "date": "2026-05-08",
     "description": "3. Saneamento",
     "value": 155.05
    },
    {
+    "id": "61dd6416baf3f875cf7a21b0",
     "date": "2026-05-08",
     "description": "Cesta de café da manhã",
     "value": 200
    },
    {
+    "id": "d3736cf3eec9cbf18968c98c",
     "date": "2026-05-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "476ee7bd9441028d1ed93634",
     "date": "2026-05-10",
     "description": "IPTU parcela 4/10",
     "value": 236.4
    },
    {
+    "id": "f33a276f744b11cf738de265",
     "date": "2026-05-12",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "1e631e28164b0faecfeda51a",
     "date": "2026-05-15",
     "description": "Lavanderia mensal",
     "value": 516.71
    },
    {
+    "id": "fbf308d44ddf9bfed987567d",
     "date": "2026-05-17",
     "description": "Reparo hidráulico banheiro",
     "value": 407.04
    },
    {
+    "id": "9f27ab38968bd0de33d6f0ed",
     "date": "2026-05-28",
     "description": "Pagamento solicitado",
     "value": 20000
@@ -1925,26 +2290,31 @@
   ],
   "credits": [
    {
+    "id": "ebad6e555befeead4e218f61",
     "date": "2026-05-01",
     "description": "Repasse reserva CE052 parc. 1",
     "value": 9445.63
    },
    {
+    "id": "2765bd4594a5a9e713876891",
     "date": "2026-05-11",
     "description": "Repasse reserva CE047 parc. 2",
     "value": 2252.5
    },
    {
+    "id": "cc99817f1198a7d491b6b317",
     "date": "2026-05-12",
     "description": "Repasse reserva CE050 parc. 1",
     "value": 2965.08
    },
    {
+    "id": "348c0a7be361612050c58937",
     "date": "2026-05-25",
     "description": "Repasse reserva CE051 parc. 2",
     "value": 4658.85
    },
    {
+    "id": "f4ec0774a564bab77873d80b",
     "date": "2026-05-31",
     "description": "Repasse reserva CE053 parc. 1",
     "value": 3678.38
@@ -1954,76 +2324,91 @@
  "2026-06": {
   "debits": [
    {
+    "id": "2d428b1dea24208908680315",
     "date": "2026-06-02",
     "description": "6. Pintura muro",
     "value": 427.52
    },
    {
+    "id": "5db10f9ef56e280e58ea3763",
     "date": "2026-06-05",
     "description": "Pag. solicitado Energia",
     "value": 681.61
    },
    {
+    "id": "2e73fd31b48af90405dc7f43",
     "date": "2026-06-05",
     "description": "0. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "585a85aec525a338af36b977",
     "date": "2026-06-07",
     "description": "1. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "4882512e3eab0f3bedb1a5ec",
     "date": "2026-06-09",
     "description": "2. Saneamento",
     "value": 226.94
    },
    {
+    "id": "192a7fc4576cc29e26b09c98",
     "date": "2026-06-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "94eeeb81d344b362f53cf0f4",
     "date": "2026-06-10",
     "description": "IPTU parcela 5/10",
     "value": 236.4
    },
    {
+    "id": "cdd4758e41e007ca9309a8b3",
     "date": "2026-06-11",
     "description": "4. Amenities hóspedes",
     "value": 175.65
    },
    {
+    "id": "6f7f9feab23af5f9697d65bd",
     "date": "2026-06-13",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "78205fbb2aaa14d3b2aad8e6",
     "date": "2026-06-16",
     "description": "Manutenção ar-condicionado",
     "value": 278.21
    },
    {
+    "id": "45ab61cdc53c895a1ea09518",
     "date": "2026-06-17",
     "description": "Pastilha de cloro",
     "value": 168.04
    },
    {
+    "id": "633daea3fb5a21c9f6e0a4ef",
     "date": "2026-06-20",
     "description": "2. Gás cozinha",
     "value": 459.02
    },
    {
+    "id": "f72d15e40bf6096c780cb9ac",
     "date": "2026-06-20",
     "description": "Material de limpeza",
     "value": 114.05
    },
    {
+    "id": "b7383d331f1fe6c418283f03",
     "date": "2026-06-21",
     "description": "Lavanderia mensal",
     "value": 389.73
    },
    {
+    "id": "e95f0e8a403969bbabadf740",
     "date": "2026-06-28",
     "description": "Pagamento solicitado",
     "value": 16000
@@ -2031,36 +2416,43 @@
   ],
   "credits": [
    {
+    "id": "a71b249f0df0dff74b7485d5",
     "date": "2026-06-03",
     "description": "Repasse reserva CE057 parc. 1",
     "value": 4655.88
    },
    {
+    "id": "5eb7dedeee11c7f9aa91434b",
     "date": "2026-06-04",
     "description": "Repasse reserva CE050 parc. 3",
     "value": 2965.09
    },
    {
+    "id": "fc9a2d8ffeaa5c446a5d71aa",
     "date": "2026-06-06",
     "description": "Repasse reserva CE055 parc. 2",
     "value": 871.25
    },
    {
+    "id": "b1181f7ebdb92e3dfc320a58",
     "date": "2026-06-11",
     "description": "Repasse reserva CE054 parc. 1",
     "value": 12928.5
    },
    {
+    "id": "a637dff5199ef52181c6c72f",
     "date": "2026-06-19",
     "description": "Repasse reserva CE055 parc. 1",
     "value": 871.25
    },
    {
+    "id": "bdd36478ce308884f00bfb20",
     "date": "2026-06-28",
     "description": "Repasse reserva CE051 parc. 3",
     "value": 7764.75
    },
    {
+    "id": "5e414ee0d5c580996b21c9b3",
     "date": "2026-06-29",
     "description": "Repasse reserva CE058 parc. 1",
     "value": 1953.3
@@ -2070,101 +2462,128 @@
  "2026-07": {
   "debits": [
    {
+    "id": "c15e9a39ddc454167c3add26",
     "date": "2026-07-01",
     "description": "3. Férias caseiro",
     "value": 2866.67
    },
    {
+    "id": "90c2da8cebf472fe1672e715",
     "date": "2026-07-01",
     "description": "4. Amenities hóspedes",
     "value": 178.94
    },
    {
+    "id": "28f90518cbacc3df0cd7f9f6",
     "date": "2026-07-05",
     "description": "1. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "ccd55a75a99f37a8ac028a26",
     "date": "2026-07-05",
     "description": "0. Pintura muro",
     "value": 821.75
    },
    {
+    "id": "44a5b20d4c3895f6080f0d61",
     "date": "2026-07-07",
     "description": "Conta de energia",
     "value": 785.54
    },
    {
+    "id": "bbab5df4750f75406edd6e05",
     "date": "2026-07-07",
     "description": "0. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "a2369fe89b55cd3b46724b41",
     "date": "2026-07-08",
     "description": "4. Saneamento",
     "value": 181.17
    },
    {
+    "id": "05ed1bff9bbcc4f7db112fa5",
     "date": "2026-07-08",
     "description": "1. Amenities hóspedes",
     "value": 176.25
    },
    {
+    "id": "5c658f9052cd6cb1042b885f",
     "date": "2026-07-09",
     "description": "1. Produtos piscina",
     "value": 163.2
    },
    {
+    "id": "ff931d12346828380b5c9726",
     "date": "2026-07-09",
     "description": "Manutenção ar-condicionado",
     "value": 209.65
    },
    {
+    "id": "e12cc79a19119b9dd329e2bb",
     "date": "2026-07-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "6eaea74bf2c70376e4beeb4a",
     "date": "2026-07-10",
     "description": "IPTU parcela 6/10",
     "value": 236.4
    },
    {
+    "id": "b4d87cbe064a1d9d0cbfb890",
     "date": "2026-07-16",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "28447da7edf85dcefaa3e900",
     "date": "2026-07-16",
     "description": "Cesta de café da manhã",
     "value": 154.42
    },
    {
+    "id": "6c60cc7b9f958be15c854137",
+    "date": "2026-07-21",
+    "description": "Diferença FGTS caseiro (lançada depois)",
+    "value": 86,
+    "visible_from": "2026-10-15"
+   },
+   {
+    "id": "c1bf43001dfacf282fe0a954",
     "date": "2026-07-22",
     "description": "Lavanderia mensal",
     "value": 884.82
    },
    {
+    "id": "6128e799b922c595dafd1789",
     "date": "2026-07-23",
     "description": "Botijão P45",
     "value": 498.15
    },
    {
+    "id": "28d018630407a4b79d6457ac",
     "date": "2026-07-23",
     "description": "2. Amenities hóspedes",
     "value": 122.28
    },
    {
+    "id": "7a4e6a9f7cd46b821ebd720d",
     "date": "2026-07-24",
     "description": "0. Gás cozinha",
     "value": 468.56
    },
    {
+    "id": "2a0ab681b73dc63096f26668",
     "date": "2026-07-25",
     "description": "Diarista extra feriado",
     "value": 624.68
    },
    {
+    "id": "62f3f7b1203201614880d24b",
     "date": "2026-07-28",
     "description": "Repasse aos proprietários",
     "value": 20000
@@ -2172,21 +2591,25 @@
   ],
   "credits": [
    {
+    "id": "4b3dd7dabfabd1a3ff960012",
     "date": "2026-07-03",
     "description": "Repasse reserva CE052 parc. 2",
     "value": 9445.62
    },
    {
+    "id": "0b7ed0951b95a9e829ca2c9b",
     "date": "2026-07-03",
     "description": "Repasse reserva CE053 parc. 2",
     "value": 3678.37
    },
    {
+    "id": "bdd837498134750f8b01a634",
     "date": "2026-07-23",
     "description": "Repasse reserva CE055 parc. 3",
     "value": 871.25
    },
    {
+    "id": "6cda65058940b6e3d57fb284",
     "date": "2026-07-30",
     "description": "Repasse reserva CE061 parc. 1",
     "value": 3963.13
@@ -2196,86 +2619,103 @@
  "2026-08": {
   "debits": [
    {
+    "id": "94e2592322dbf0d12f2b344e",
     "date": "2026-08-01",
     "description": "Cesta de café da manhã",
     "value": 168.52
    },
    {
+    "id": "baa4428ceab18f91a2bca684",
     "date": "2026-08-04",
     "description": "0. Gás cozinha",
     "value": 439.1
    },
    {
+    "id": "dca3cd99183f5179682ee5d4",
     "date": "2026-08-05",
     "description": "6. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "218d79d6077e221a9020ce8f",
     "date": "2026-08-07",
     "description": "1. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "8874f52c49206a36ed2e1c6d",
     "date": "2026-08-07",
     "description": "Cesta de café da manhã",
     "value": 234.54
    },
    {
+    "id": "66e5a83290a3f5c803b93414",
     "date": "2026-08-08",
     "description": "3. Energia",
     "value": 639.38
    },
    {
+    "id": "e10168431e41b9d2b1593931",
     "date": "2026-08-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "af64ebbe8552107a6da2e45e",
     "date": "2026-08-10",
     "description": "IPTU parcela 7/10",
     "value": 236.4
    },
    {
+    "id": "fe326316abc419c3f40655f8",
     "date": "2026-08-12",
     "description": "Pag. solicitado Água",
     "value": 240.76
    },
    {
+    "id": "9eff40e16bb56516494087e3",
     "date": "2026-08-13",
     "description": "Cloro e clarificante",
     "value": 189.75
    },
    {
+    "id": "1bafc8219757943ff719bf92",
     "date": "2026-08-14",
     "description": "3. Troca da bomba da piscina - mão de obra",
     "value": 4870
    },
    {
+    "id": "cbb4ddedcc9d99753b2a5510",
     "date": "2026-08-15",
     "description": "0. Conserto chuveiro",
     "value": 275.94
    },
    {
+    "id": "d2fbac6389b26ac72085abba",
     "date": "2026-08-16",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "e5a709c68f4369eeb177c14f",
     "date": "2026-08-16",
     "description": "Material de limpeza",
     "value": 138.86
    },
    {
+    "id": "305acdd644a88c363b434588",
     "date": "2026-08-18",
     "description": "Reparo hidráulico banheiro",
     "value": 273.05
    },
    {
+    "id": "2cfac97a7f12692697892c31",
     "date": "2026-08-21",
     "description": "Lavanderia mensal",
     "value": 585.35
    },
    {
+    "id": "018bca7e834ad4fd801a7913",
     "date": "2026-08-28",
     "description": "Repasse aos proprietários",
     "value": 16000
@@ -2283,26 +2723,31 @@
   ],
   "credits": [
    {
+    "id": "6f49cbf91f3cdeeef5b12906",
     "date": "2026-08-04",
     "description": "Repasse reserva CE058 parc. 2",
     "value": 2929.95
    },
    {
+    "id": "b403f14697a47695a40c76c8",
     "date": "2026-08-09",
     "description": "Repasse reserva CE059 parc. 1",
     "value": 3034.5
    },
    {
+    "id": "b3c9145282e19f7e2c91fd0d",
     "date": "2026-08-13",
     "description": "Repasse reserva CE060 parc. 2",
     "value": 2599.58
    },
    {
+    "id": "a510e43c495ac84566370cd5",
     "date": "2026-08-27",
     "description": "Repasse reserva CE057 parc. 2",
     "value": 4655.87
    },
    {
+    "id": "d792384343eef92df0da1c25",
     "date": "2026-08-27",
     "description": "Repasse reserva CE065 parc. 1",
     "value": 5091.5
@@ -2312,113 +2757,149 @@
  "2026-09": {
   "debits": [
    {
+    "id": "2cfac97a7f12692697892c31",
     "date": "2026-08-21",
     "description": "Lavanderia mensal",
     "value": 585.35
    },
    {
+    "id": "89831c833527ba1e70b21741",
     "date": "2026-09-03",
     "description": "0. Amenities hóspedes",
     "value": 168.86
    },
    {
+    "id": "9fd8acd6b729d7a380889365",
     "date": "2026-09-05",
     "description": "2. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "a9621665aab3cbb70dbd9004",
     "date": "2026-09-07",
     "description": "Pag. solicitado Energia",
     "value": 2480.35
    },
    {
+    "id": "2dcb19c04f0f321ceb9e3e15",
     "date": "2026-09-07",
     "description": "6. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "7336b6a227877d1dd252f02c",
     "date": "2026-09-07",
     "description": "Pastilha de cloro",
     "value": 160.54
    },
    {
+    "id": "fe8529a541148b15d04f97ba",
     "date": "2026-09-09",
     "description": "4. Saneamento",
     "value": 154.01
    },
    {
+    "id": "f86051795b6171e9a85e687d",
+    "date": "2026-09-09",
+    "description": "4. Saneamento",
+    "value": 154.01,
+    "visible_from": "2026-10-09"
+   },
+   {
+    "id": "71ce22cb6da4fd90e137519a",
     "date": "2026-09-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "042581222f2ff6a0a316a9fb",
     "date": "2026-09-10",
     "description": "IPTU parcela 8/10",
     "value": 236.4
    },
    {
+    "id": "6a01af3730c2f44e4333aef4",
     "date": "2026-09-12",
     "description": "3. Amenities hóspedes",
     "value": 198.84
    },
    {
+    "id": "814debb7664dcd0e23199b69",
     "date": "2026-09-14",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "adfea68b130bb7a17fccdbdb",
     "date": "2026-09-20",
     "description": "Lavanderia mensal",
     "value": 510.01
    },
    {
+    "id": "0d0ce09a55ba163d4f5171ec",
     "date": "2026-09-21",
     "description": "Reparo hidráulico banheiro",
     "value": 540.38
    },
    {
+    "id": "1df0a1e4805ca24f9030e9aa",
     "date": "2026-09-21",
     "description": "Toalhas de banho",
     "value": 268.03
    },
    {
+    "id": "49a76041bd3d3309f536ecf6",
     "date": "2026-09-25",
     "description": "3. Gás cozinha",
     "value": 479.16
    },
    {
+    "id": "63deb7fd45d3ee909e599e07",
     "date": "2026-09-28",
     "description": "Pagamento solicitado",
     "value": 20000
    },
    {
+    "id": "456e68348827fef3564ffd08",
     "date": "2026-09-30",
     "description": "Kit boas-vindas",
     "value": 149.31
+   },
+   {
+    "id": "c9c44827ed5259c129656507",
+    "date": "2026-09-30",
+    "description": "Pagamento solicitado",
+    "value": 20000,
+    "visible_from": "2026-10-03"
    }
   ],
   "credits": [
    {
+    "id": "1d85ec0223145a3bd283b6ad",
     "date": "2026-09-03",
     "description": "Repasse reserva CE060 parc. 1",
     "value": 2599.58
    },
    {
+    "id": "be2291e65d937b1e66984a9f",
     "date": "2026-09-11",
     "description": "Repasse reserva CE058 parc. 3",
     "value": 4883.25
    },
    {
+    "id": "5fe9da78fa84c3cefa8d8f6f",
     "date": "2026-09-13",
     "description": "Repasse reserva CE062 parc. 1",
     "value": 4175.63
    },
    {
+    "id": "8215967a7efb18de9ce0d7d4",
     "date": "2026-09-16",
     "description": "Repasse reserva CE059 parc. 2",
     "value": 3034.5
    },
    {
+    "id": "ad2bd1685b6dc9b6a550cc3f",
     "date": "2026-09-30",
     "description": "Repasse reserva CE060 parc. 3",
     "value": 2599.59
@@ -2428,81 +2909,97 @@
  "2026-10": {
   "debits": [
    {
+    "id": "6c20fdae52bdf595022b6a75",
     "date": "2026-10-05",
     "description": "1. Salário caseiro",
     "value": 2150
    },
    {
+    "id": "c544e6573ab6a5627b52b17a",
     "date": "2026-10-06",
     "description": "4. Energia",
     "value": 664.32
    },
    {
+    "id": "6eef7534facaac826b735662",
     "date": "2026-10-06",
     "description": "3. Amenities hóspedes",
     "value": 223.31
    },
    {
+    "id": "168082d6c680a874a6557595",
     "date": "2026-10-07",
     "description": "1. FGTS caseiro",
     "value": 172
    },
    {
+    "id": "0caf40969ab01a5bb2079072",
     "date": "2026-10-07",
     "description": "Lâmpadas LED",
     "value": 238.85
    },
    {
+    "id": "7ef7295e171c94c1816a69d7",
     "date": "2026-10-10",
     "description": "Internet fibra",
     "value": 189.9
    },
    {
+    "id": "e5f202f38e33f4c598be2094",
     "date": "2026-10-10",
     "description": "Botijão P45",
     "value": 455.29
    },
    {
+    "id": "810591a38ea4c941d23bc182",
     "date": "2026-10-10",
     "description": "IPTU parcela 9/10",
     "value": 236.4
    },
    {
+    "id": "a0f93a3e954b1f981de2e4c5",
     "date": "2026-10-11",
     "description": "Conta de água",
     "value": 186.47
    },
    {
+    "id": "6eba4c39ac0b427538a15220",
     "date": "2026-10-11",
     "description": "Dedetização trimestral",
     "value": 439.1
    },
    {
+    "id": "660c30a3e200232ea5dcb0aa",
     "date": "2026-10-12",
     "description": "Honorários contador",
     "value": 320
    },
    {
+    "id": "527efb964d189eace8e65736",
     "date": "2026-10-12",
     "description": "Cloro e clarificante",
     "value": 186.19
    },
    {
+    "id": "46fa310c2474029d07d7c0e1",
     "date": "2026-10-12",
     "description": "5. Conserto chuveiro",
     "value": 818.72
    },
    {
+    "id": "57606e1a55e955af5126e69e",
     "date": "2026-10-15",
     "description": "Lavanderia mensal",
     "value": 835.02
    },
    {
+    "id": "83bc6ef725d3d376e3c65333",
     "date": "2026-10-15",
     "description": "Cesta de café da manhã",
     "value": 151.24
    },
    {
+    "id": "3918a75f784de2287d0bbbff",
     "date": "2026-10-28",
     "description": "Pagamento solicitado",
     "value": 16000
@@ -2510,36 +3007,43 @@
   ],
   "credits": [
    {
+    "id": "02be33526d80ddfcd2a0a5d9",
     "date": "2026-10-01",
     "description": "Repasse reserva CE067 parc. 1",
     "value": 3321.38
    },
    {
+    "id": "7592441edaf4dc5aef81ecbb",
     "date": "2026-10-09",
     "description": "Repasse reserva CE068 parc. 1",
     "value": 5514.38
    },
    {
+    "id": "2e2042604fcbe722710fb9d3",
     "date": "2026-10-17",
     "description": "Repasse reserva CE066 parc. 1",
     "value": 7458.75
    },
    {
+    "id": "04b7e5058b8db0a160ca1f6f",
     "date": "2026-10-20",
     "description": "Repasse reserva CE061 parc. 2",
     "value": 3963.12
    },
    {
+    "id": "2bf501f7d9b3dd2ac54b350a",
     "date": "2026-10-22",
     "description": "Repasse reserva CE064 parc. 1",
     "value": 2861.1
    },
    {
+    "id": "219f1a2908a5f64104fc830c",
     "date": "2026-10-30",
     "description": "Repasse reserva CE070 parc. 1",
     "value": 3206.63
    },
    {
+    "id": "3c7dbdddd370360c3c2f5f7b",
     "date": "2026-10-30",
     "description": "Repasse reserva CE071 parc. 1",
     "value": 4037.5
@@ -2550,16 +3054,19 @@
   "debits": [],
   "credits": [
    {
+    "id": "231ada30b4d4fc24399c39f2",
     "date": "2024-11-28",
     "description": "Repasse reserva CE001 parc. 1",
     "value": 7154.88
    },
    {
+    "id": "ead23f6250cad23201c49c4c",
     "date": "2024-11-29",
     "description": "Repasse reserva CE003 parc. 1",
     "value": 14547.75
    },
    {
+    "id": "0b59fac7b6aaf4ec4d22a38b",
     "date": "2024-11-30",
     "description": "Repasse reserva CE004 parc. 1",
     "value": 2138.17
@@ -2569,6 +3076,7 @@
  "2024-12": {
   "debits": [
    {
+    "id": "5fe363a777909e70257af1b9",
     "date": "2024-12-31",
     "description": "Kit boas-vindas",
     "value": 129.41
@@ -2576,31 +3084,37 @@
   ],
   "credits": [
    {
+    "id": "861c1c1ee4eb11b63adcdd55",
     "date": "2024-12-09",
     "description": "Repasse reserva CE010 parc. 1",
     "value": 2161.13
    },
    {
+    "id": "037695b2a933dfcf021a09fe",
     "date": "2024-12-14",
     "description": "Repasse reserva CE011 parc. 1",
     "value": 5899
    },
    {
+    "id": "a8cab0d75bc5bca9800cb1be",
     "date": "2024-12-15",
     "description": "Repasse reserva CE006 parc. 1",
     "value": 2493.9
    },
    {
+    "id": "97cfb989a8a4b52d25451e11",
     "date": "2024-12-16",
     "description": "Repasse reserva CE002 parc. 2",
     "value": 3985.65
    },
    {
+    "id": "6b5a1dbb8217c223299ee74f",
     "date": "2024-12-19",
     "description": "Repasse reserva CE001 parc. 2",
     "value": 7154.87
    },
    {
+    "id": "a2611e1d7b1a4a9568b35e46",
     "date": "2024-12-30",
     "description": "Repasse reserva CE007 parc. 1",
     "value": 1374.45
@@ -2611,11 +3125,13 @@
   "debits": [],
   "credits": [
    {
+    "id": "343295b38a12a0f2211cc71d",
     "date": "2024-10-13",
     "description": "Repasse reserva CE005 parc. 1",
     "value": 5748.13
    },
    {
+    "id": "732f1dbaa5b837b5bb9668f4",
     "date": "2024-10-28",
     "description": "Repasse reserva CE002 parc. 1",
     "value": 2657.1
