@@ -14,6 +14,7 @@ import { categorizeWithLog } from './lib/categorizer.js';
 import { parseObservation } from './lib/parse-observation.js';
 import { createAnthropicLLM } from './lib/llm.js';
 import { addDays, ym, addMonths, round2 } from './lib/util.js';
+import { diffLedger, applyLedgerDiff, fetchAllItems } from './lib/ledger-watch.js';
 
 const STATUS = (v, asOf) => (v.status === 'cancelled' ? 'cancelled' : v.status === 'blocked' ? 'blocked' : v.check_out < asOf ? 'completed' : 'confirmed');
 
@@ -95,22 +96,39 @@ export async function syncStatements(store, pms, asOf, { stats }) {
   // janela: os 2 últimos meses fechados (sobreposição proposital entre execuções)
   const last = addMonths(ym(asOf), -1);
   for (const month of [addMonths(last, -1), last]) {
-    const st = await pms.statement({ month });
+    const st = await pms.statement({ month, asOf });
     for (const [type, items] of [['debit', st.debits], ['credit', st.credits]]) {
       for (const x of items) {
         if (x.date >= asOf) continue;
         const external_id = transactionExternalId({ type, date: x.date, description: x.description, amount: x.value });
-        // dedup de transação em 2 critérios: id determinístico; depois data+valor+início da descrição
-        const dupe = store.transactions.find((t) => t.external_id === external_id)
-          || store.transactions.find((t) => t.type === type && t.date === x.date && Math.abs(t.amount - x.value) < 0.01 && t.description.slice(0, 20).toLowerCase() === x.description.slice(0, 20).toLowerCase());
-        if (dupe) { stats.tx_skipped++; continue; }
-        const id = uuidFrom(`tx:${external_id}`);
+        // 1º pelo id do item na PMS (estável: sobrevive a edição de valor/data/descrição).
+        // Sem ele (legado), cai na chave derivada e em data+valor+descrição.
+        const byItem = x.id && store.transactions.find((t) => t.source_item_id === x.id);
+        if (byItem) { stats.tx_skipped++; continue; } // edição do mesmo item é tratada pelo vigia (ledgerWatch)
+        const dupe = store.transactions.find((t) => !t.source_item_id && t.external_id === external_id)
+          || store.transactions.find((t) => !t.source_item_id && t.type === type && t.date === x.date && Math.abs(t.amount - x.value) < 0.01 && t.description.slice(0, 20).toLowerCase() === x.description.slice(0, 20).toLowerCase());
+        if (dupe) { if (x.id) dupe.source_item_id = x.id; stats.tx_skipped++; continue; }
+        const id = uuidFrom(x.id ? `tx:item:${x.id}` : `tx:${external_id}`);
         const category = type === 'credit' ? 'revenue' : categorizeWithLog(store, x.description, id).category;
-        store.transactions.push({ id, external_id, date: x.date, description: x.description, amount: x.value, type, category, source: 'sync', is_manual: false, reimbursement_status: null, created_at: asOf });
+        store.transactions.push({ id, source_item_id: x.id || null, external_id, date: x.date, description: x.description, amount: x.value, type, category, source: 'sync', is_manual: false, reimbursement_status: null, created_at: asOf });
         stats.tx_inserted++;
       }
     }
   }
+}
+
+/** Vigia: extrato inteiro da PMS × banco. Insere faltantes, aplica edições, religa relançados; órfãos vão para revisão. */
+export async function ledgerWatch(store, pms, asOf, { stats, from = addMonths(ym(asOf), -24) } = {}) {
+  const months = [];
+  for (let m = from; m <= ym(asOf); m = addMonths(m, 1)) months.push(m);
+  const items = await fetchAllItems(pms, months, asOf);
+  const r = applyLedgerDiff(store, diffLedger(items, store.transactions), { at: asOf });
+  store.ledger_review = r.needs_review;
+  if (stats) {
+    stats.ledger.inserted += r.inserted; stats.ledger.updated += r.updated; stats.ledger.relinked += r.relinked;
+    stats.ledger.needs_review = r.needs_review;
+  }
+  return r;
 }
 
 export async function syncOnce(store, pms, asOf, opts = {}) {
@@ -119,6 +137,8 @@ export async function syncOnce(store, pms, asOf, opts = {}) {
   try {
     await syncReservations(store, pms, asOf, { ...opts, stats });
     applyPayments(store, asOf);
+    // vigia antes do sync incremental: um item removido e relançado é religado ao id novo (e não inserido de novo)
+    if (opts.ledgerWatch !== false) await ledgerWatch(store, pms, asOf, { stats, from: opts.ledgerFrom });
     await syncStatements(store, pms, asOf, { stats });
     applyCaptures(store);
     run.finish(stats.reservations_inserted + stats.tx_inserted);
@@ -129,11 +149,11 @@ export async function syncOnce(store, pms, asOf, opts = {}) {
 }
 
 export function newStats() {
-  return { runs: 0, reservations_inserted: 0, tx_inserted: 0, tx_skipped: 0, value_divergences: 0, dedup: {}, parser: { llm: 0, fallback: 0 } };
+  return { runs: 0, reservations_inserted: 0, tx_inserted: 0, tx_skipped: 0, value_divergences: 0, dedup: {}, parser: { llm: 0, fallback: 0 }, ledger: { inserted: 0, updated: 0, relinked: 0, needs_review: [] } };
 }
 
 /** Replay do histórico: de `from` até `asOf`, passo de `stepDays`. */
-export async function replay({ store = emptyStore(), pms = pmsClient(), from, asOf, stepDays = 15, llm = null, findDuplicate: dedup = findDuplicate } = {}) {
+export async function replay({ store = emptyStore(), pms = pmsClient(), from, asOf, stepDays = 15, llm = null, findDuplicate: dedup = findDuplicate, ledgerWatch: lw = true } = {}) {
   const meta = await pms.meta();
   asOf ||= meta.as_of;
   from ||= meta.history_start || addDays(asOf, -365);
@@ -141,7 +161,7 @@ export async function replay({ store = emptyStore(), pms = pmsClient(), from, as
   const dates = [];
   for (let d = from; d < asOf; d = addDays(d, stepDays)) dates.push(d);
   dates.push(asOf);
-  for (const d of dates) { await syncOnce(store, pms, d, { llm, stats, dedup }); stats.runs++; }
+  for (const d of dates) { await syncOnce(store, pms, d, { llm, stats, dedup, ledgerWatch: lw, ledgerFrom: ym(from) }); stats.runs++; }
   store.meta = { as_of: asOf, property: meta.property };
   return { store, stats };
 }
