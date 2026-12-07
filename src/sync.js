@@ -56,6 +56,7 @@ export async function syncReservations(store, pms, asOf, { llm = null, stats, de
     if (['confirmed', 'completed'].includes(row.status) && row.net_value > 0) {
       const r = await parseObservation({ observation: row.observation, net_value: row.net_value, check_in: row.check_in }, { llm });
       stats.parser[r.source]++;
+      if (r.needs_review) stats.parser.needs_review = (stats.parser.needs_review || 0) + 1;
       r.installments.forEach((p) => store.payment_schedule.push({
         id: uuidFrom(`ps:${id}:${p.installment_number}`), reservation_id: id, ...p, paid: false, paid_date: null, captured: false, parser_source: r.source,
       }));

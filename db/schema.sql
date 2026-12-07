@@ -34,6 +34,8 @@ CREATE TABLE payment_schedule (
   paid_date          DATE,
   captured           BOOLEAN DEFAULT FALSE, -- repasse caiu como crédito (só então entra no contábil)
   parser_source      TEXT CHECK (parser_source IN ('llm','fallback')),
+  needs_review       BOOLEAN DEFAULT FALSE, -- ex.: data inexistente na observação: vencimento fica NULL até um humano decidir
+  review_reason      TEXT,
   notes              TEXT,
   UNIQUE (reservation_id, installment_number)
 );

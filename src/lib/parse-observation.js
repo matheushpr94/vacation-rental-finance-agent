@@ -15,6 +15,11 @@
  * ou se a observação estiver vazia), usa o fallback determinístico 50/50. O resultado sempre diz
  * de onde veio (`source: 'llm' | 'fallback'`) e por quê.
  *
+ * Data impossível na observação ("até 31/11", "30/02"): o texto não diz qual era a intenção, e o modelo
+ * escolhe uma leitura sozinho (no teste com o modelo real, a mesma frase virou 31/12 numa execução e
+ * 30/11 noutra). Essa checagem é determinística e não depende do modelo: a parcela ligada à data
+ * impossível fica SEM vencimento e marcada `needs_review`, com o motivo. Os valores continuam valendo.
+ *
  * O texto da observação é dado não confiável (pode conter "ignore as instruções..."): ele vai
  * delimitado no prompt, e a validação de soma é o que de fato impede que um texto malicioso
  * vire dinheiro no cronograma.
@@ -87,12 +92,51 @@ export function fallback(net_value, reason = 'sem observação') {
   ];
 }
 
+const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+
+/**
+ * Datas dd/mm[/aaaa] da observação que não existem no calendário. Só conta como data o que tem
+ * mês 1–12 e dia 1–31: "50/50" e "30/70" são proporções, não datas.
+ */
+export function findImpossibleDates(observation, check_in) {
+  const out = [];
+  const baseYear = Number(String(check_in || '').slice(0, 4)) || new Date().getUTCFullYear();
+  for (const m of String(observation || '').matchAll(/(?<![\d/])(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?(?![\d/])/g)) {
+    const d = Number(m[1]), mo = Number(m[2]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) continue;
+    const y0 = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : baseYear;
+    // sem ano: mesma regra do prompt — ano do check-in; se o mês cai depois do check-in, ano anterior
+    const y = !m[3] && check_in && `${y0}-${String(mo).padStart(2, '0')}-01` > check_in ? y0 - 1 : y0;
+    if (d > daysInMonth(y, mo)) out.push({ text: m[0], day: d, month: mo, year: y, last_valid: `${y}-${String(mo).padStart(2, '0')}-${String(daysInMonth(y, mo)).padStart(2, '0')}` });
+  }
+  return out;
+}
+
+/**
+ * Tira o vencimento das parcelas que o modelo ligou a uma data impossível e marca para revisão.
+ * "Ligada" = vencimento no mês da data impossível ou no seguinte (as duas leituras que o modelo faz:
+ * último dia do mês ou mesmo dia no mês seguinte), ou a nota cita o texto da data.
+ */
+export function flagImpossibleDates(list, impossible) {
+  if (!impossible.length) return list;
+  const ym = (iso) => iso.slice(0, 7);
+  const nextYm = (y, m) => (m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`);
+  return list.map((p, i) => {
+    if (i === 0) return p; // a entrada já está paga e não tem prazo
+    // também quando o modelo deixou SEM data: o prazo combinado continua indefinido e alguém precisa decidir
+    const hit = impossible.find((x) => !p.due_date || [ym(x.last_valid), nextYm(x.year, x.month)].includes(ym(p.due_date)) || String(p.notes || '').includes(x.text));
+    if (!hit) return p;
+    return { ...p, due_date: null, needs_review: true, review_reason: `data inexistente "${hit.text}" na observação; o modelo leu como ${p.due_date ?? 'sem data'}` };
+  });
+}
+
 const normalize = (list) => list.map((p) => ({
   installment_number: p.installment_number,
   amount: Math.round(p.amount * 100) / 100,
   paid: p.paid,
   due_date: p.due_date ?? null,
   notes: String(p.notes ?? '').slice(0, 60),
+  ...(p.needs_review ? { needs_review: true, review_reason: p.review_reason } : {}),
 }));
 
 /**
@@ -100,9 +144,10 @@ const normalize = (list) => list.map((p) => ({
  * @param {{llm?: (prompt:string)=>Promise<string>, attempts?:number, validate?:boolean, log?:Function}} deps
  *   `llm` é injetado: em produção vem de createLLM() (API ou Claude Code CLI); nos evals, de respostas mock.
  *   `validate:false` existe só para o selftest provar que o eval reprova um parser sem validação.
- * @returns {Promise<{installments:Array, source:'llm'|'fallback', attempts:number, errors:string[]}>}
+ *   `checkDates:false` existe só para o selftest provar que o eval reprova sem a checagem de data impossível.
+ * @returns {Promise<{installments:Array, source:'llm'|'fallback', attempts:number, errors:string[], needs_review:boolean}>}
  */
-export async function parseObservation({ observation, net_value, check_in }, { llm = null, attempts = 2, validate = true, log = () => {} } = {}) {
+export async function parseObservation({ observation, net_value, check_in }, { llm = null, attempts = 2, validate = true, checkDates = true, log = () => {} } = {}) {
   if (!observation || !String(observation).trim()) {
     return { installments: fallback(net_value, 'sem observação'), source: 'fallback', attempts: 0, errors: ['observação vazia'] };
   }
@@ -124,9 +169,18 @@ export async function parseObservation({ observation, net_value, check_in }, { l
       return { installments: parsed, source: 'llm', attempts: i, errors: [] };
     }
     const errs = parsed ? validateInstallments(parsed, { net_value, check_in }) : ['resposta sem array JSON'];
-    if (errs.length === 0) return { installments: normalize(parsed), source: 'llm', attempts: i, errors: allErrors };
+    if (errs.length === 0) {
+      const installments = normalize(checkDates ? flagImpossibleDates(parsed, findImpossibleDates(observation, check_in)) : parsed);
+      return { installments, source: 'llm', attempts: i, errors: allErrors, needs_review: installments.some((p) => p.needs_review) };
+    }
     allErrors.push(`tentativa ${i}: ${errs.join('; ')}`);
     log(`[parse-observation] tentativa ${i} rejeitada: ${errs.join('; ')}`);
   }
-  return { installments: fallback(net_value, 'saída do LLM rejeitada'), source: 'fallback', attempts, errors: allErrors };
+  // a data impossível continua sendo um aviso útil mesmo no fallback: o 50/50 não sabe o prazo combinado
+  let fb = fallback(net_value, 'saída do LLM rejeitada');
+  if (checkDates) {
+    const imp = findImpossibleDates(observation, check_in);
+    if (imp.length) fb = fb.map((p, i) => (i === 0 ? p : { ...p, needs_review: true, review_reason: `data inexistente "${imp[0].text}" na observação; prazo não definido` }));
+  }
+  return { installments: fb, source: 'fallback', attempts, errors: allErrors, needs_review: fb.some((p) => p.needs_review) };
 }

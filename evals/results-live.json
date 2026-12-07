@@ -2,74 +2,211 @@
   "run_at": "2026-12-07",
   "backend": "claude-cli",
   "model": "claude-haiku-4-5",
-  "passed": 47,
-  "total": 47,
+  "passed": 88,
+  "total": 88,
   "cases": [
     {
       "id": "P01",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-11-20"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P02",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2027-01-16"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P03",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-12-22",
+        "2027-02-05"
+      ],
+      "needs_review": [
+        false,
+        false,
+        false
+      ]
     },
     {
       "id": "P04",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-11-15"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P05",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-11-21",
+        "2026-12-29"
+      ],
+      "needs_review": [
+        false,
+        false,
+        false
+      ]
     },
     {
       "id": "P06",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-12-20"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P07",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-12-28"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P09",
       "source": "llm",
-      "attempts": 1
+      "attempts": 2,
+      "due_dates": [
+        null,
+        "2026-11-04"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P12",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2027-01-13"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P13",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null
+      ],
+      "needs_review": [
+        false
+      ]
     },
     {
       "id": "P14",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2026-11-20"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
     },
     {
       "id": "P15",
       "source": "llm",
-      "attempts": 1
+      "attempts": 1,
+      "due_dates": [
+        null,
+        null
+      ],
+      "needs_review": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "P18",
+      "source": "llm",
+      "attempts": 2,
+      "due_dates": [
+        null,
+        null
+      ],
+      "needs_review": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "P19",
+      "source": "llm",
+      "attempts": 1,
+      "due_dates": [
+        null,
+        "2027-01-20"
+      ],
+      "needs_review": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "P21",
+      "source": "llm",
+      "attempts": 2,
+      "due_dates": [
+        null,
+        null
+      ],
+      "needs_review": [
+        false,
+        true
+      ]
     }
   ],
   "usage": {
-    "calls": 12,
-    "input_tokens": 120,
-    "output_tokens": 14937,
-    "cost_usd": 0.17702349999999997
+    "calls": 18,
+    "input_tokens": 180,
+    "output_tokens": 31357,
+    "cost_usd": 0.1966115
   }
 }

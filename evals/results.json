@@ -16,8 +16,8 @@
   },
   {
     "name": "parser de parcelas (mock)",
-    "passed": 98,
-    "total": 98
+    "passed": 155,
+    "total": 155
   },
   {
     "name": "vigia do extrato (chave estável)",
