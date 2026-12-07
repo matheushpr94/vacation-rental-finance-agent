@@ -13,6 +13,7 @@ import * as cat from './eval-categorizer.js';
 import * as ded from './eval-dedup.js';
 import * as par from './eval-parser.js';
 import * as fin from './eval-finance.js';
+import * as led from './eval-ledger.js';
 import * as dedupLib from '../src/lib/dedup.js';
 import { parseObservation } from '../src/lib/parse-observation.js';
 import { printReport } from './harness.js';
@@ -21,7 +22,7 @@ const args = new Set(process.argv.slice(2));
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 
 async function normal() {
-  const reps = [cat.run(), ded.run(), await ded.runEndToEnd(), await par.run(), await fin.run()];
+  const reps = [cat.run(), ded.run(), await ded.runEndToEnd(), await par.run(), await led.run(), await fin.run()];
   if (args.has('--live')) { const l = await par.runLive(); if (l) reps.push(l); else console.log('SKIP  parser (API real): sem ANTHROPIC_API_KEY'); }
   let ok = true;
   for (const r of reps) ok = printReport(r) && ok;
@@ -40,6 +41,7 @@ async function selftest() {
     rows.push(['dedup', k, { passed: unit.passed + e2e.passed, total: unit.total + e2e.total }]);
   }
   for (const [k, o] of Object.entries(par.sabotaged)) rows.push(['parser', k, await par.run(parseObservation, { attempts: 2, validate: true, ...o })]);
+  for (const [k, o] of Object.entries(led.sabotaged)) rows.push(['vigia', k, await led.run(o)]);
   for (const [k, o] of Object.entries(fin.sabotaged)) rows.push(['saldos', k, await fin.run(o)]);
   let ok = true;
   console.log('SELFTEST: cada implementação sabotada TEM de reprovar\n');

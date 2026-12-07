@@ -40,7 +40,9 @@ CREATE TABLE payment_schedule (
 
 CREATE TABLE transactions (
   id                   UUID PRIMARY KEY,
-  external_id          TEXT UNIQUE,     -- pms_<tipo>_<data>_<descrição>_<valor>, determinístico
+  source_item_id       TEXT UNIQUE,     -- id do lançamento NA PMS: chave estável (sobrevive a edição de valor/data)
+  external_id          TEXT,            -- pms_<tipo>_<data>_<descrição>_<valor>: só para legado sem id. NÃO é
+                                        -- único: muda quando a gestora edita (era a causa das duplicatas)
   date                 DATE NOT NULL,
   description          TEXT NOT NULL,
   amount               NUMERIC(12,2) NOT NULL CHECK (amount > 0),

@@ -80,8 +80,8 @@ export async function runEndToEnd(findDup = findDuplicate) {
   check(res, 'E2E nenhuma estadia duplicada após replay', dups.length === 0, `${dups.length} códigos duplicados: ${dups.map(([c, n]) => `${c}×${n}`).join(', ')}`);
   check(res, 'E2E os 3 ids trocados viraram alias', store.reservations.filter((r) => r.aliases?.length).length === 3);
   check(res, 'E2E divergência de valor sinalizada, não sobrescrita', stats.value_divergences === 1);
-  const tx = new Set(store.transactions.map((t) => t.external_id));
-  check(res, 'E2E nenhum lançamento duplicado', tx.size === store.transactions.length);
+  const items = store.transactions.filter((t) => t.source_item_id).map((t) => t.source_item_id);
+  check(res, 'E2E nenhum lançamento duplicado (1 transação por item da PMS)', new Set(items).size === items.length && items.length === store.transactions.filter((t) => t.source === 'sync').length);
   return summarize('dedup ponta a ponta (sync)', res);
 }
 

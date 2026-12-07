@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Servidor MCP (stdio) com o SDK oficial @modelcontextprotocol/sdk.
- * A versão em produção tinha JSON-RPC escrito à mão e ~20 tools; aqui fica o subconjunto que
- * mostra o desenho: 5 de leitura + 1 de escrita validada e com confirmação.
+ * A versão em produção tem ~23 tools; aqui fica o subconjunto que mostra o desenho:
+ * 6 de leitura + 2 de escrita validadas e com confirmação.
  *
  * Uso no Claude Desktop / Claude Code: ver README ("Como rodar").
  */
@@ -14,11 +14,12 @@ import { balances, monthlyBreakdown, queryTransactions } from '../lib/finance.js
 import { detectAnomalies } from '../lib/anomalies.js';
 import { forecast } from '../lib/forecast.js';
 import { createManualEntry, CATEGORIES } from '../lib/manual-entry.js';
+import { removeOrphan } from '../lib/ledger-watch.js';
 
 const json = (obj) => ({ content: [{ type: 'text', text: JSON.stringify(obj, null, 2) }] });
 
 export function buildServer({ dbFile = DEFAULT_DB, writeMode = process.env.WRITE_MODE || 'confirm', persist = true } = {}) {
-  const server = new McpServer({ name: 'vacation-rental-finance', version: '0.1.0' });
+  const server = new McpServer({ name: 'vacation-rental-finance', version: '0.2.0' });
   const store = () => loadStore(dbFile);
 
   server.registerTool('get_real_balance', {
@@ -69,6 +70,23 @@ export function buildServer({ dbFile = DEFAULT_DB, writeMode = process.env.WRITE
     const s = store();
     const r = createManualEntry(s, args, { writeMode });
     if (r.status === 'created' && persist) saveStore(s, dbFile);
+    return { ...json(r), isError: r.status === 'rejected' };
+  });
+
+  server.registerTool('get_ledger_review', {
+    title: 'Fila de revisão do vigia do extrato',
+    description: 'Lançamentos que vieram da PMS e SUMIRAM de lá (a gestora removeu). Continuam no saldo até um humano confirmar. Mostre a lista e pergunte antes de remover qualquer um.',
+    inputSchema: {},
+  }, async () => { const s = store(); const q = s.ledger_review || []; return json({ count: q.length, total: q.reduce((a, o) => a + o.amount, 0), items: q }); });
+
+  server.registerTool('remove_orphan_transaction', {
+    title: 'Remove lançamento que a gestora tirou da PMS (escrita)',
+    description: 'Só aceita itens da fila do vigia (get_ledger_review). Sem confirmed=true devolve só a prévia; reenvie com confirmed=true apenas se o humano aprovar. O registro completo vai para o audit_log.',
+    inputSchema: { transaction_id: z.string(), reason: z.string().min(3), confirmed: z.boolean().optional() },
+  }, async (args) => {
+    const s = store();
+    const r = removeOrphan(s, args, { at: s.meta?.as_of, source: 'agent' });
+    if (r.status === 'deleted' && persist) saveStore(s, dbFile);
     return { ...json(r), isError: r.status === 'rejected' };
   });
 

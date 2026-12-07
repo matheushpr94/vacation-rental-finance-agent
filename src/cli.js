@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * CLI de demonstração (substitui a interface de chat da produção).
- *   node src/cli.js saldo | mes [n] | anomalias | previsao [n] | conciliar YYYY-MM | revisao
+ *   node src/cli.js saldo | mes [n] | anomalias | previsao [n] | conciliar YYYY-MM | revisao | vigia
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -54,7 +54,16 @@ switch (cmd) {
   case 'revisao':
     for (const l of reviewQueue(s)) console.log(`[${l.confidence}] ${l.description} → ${l.assigned_category}`);
     break;
+  case 'vigia': {
+    const q = s.ledger_review || [];
+    const acts = s.audit_log.filter((a) => a.source === 'ledger-watch' && a.action !== 'insert');
+    console.log(`Ajustes que o vigia aplicou (gestora editou ou relançou na PMS): ${acts.length}`);
+    for (const a of acts) console.log(`  ${a.performed_at}  ${a.action.padEnd(6)} ${JSON.stringify(a.new_data)}`);
+    console.log(`\nFila de revisão (sumiu da PMS, continua no saldo até alguém confirmar): ${q.length}`);
+    for (const o of q) console.log(`  ${o.date}  ${o.description.padEnd(30)} ${brl(o.amount)}  id=${o.id}`);
+    break;
+  }
   default:
-    console.error('comandos: saldo | mes [n] | anomalias | previsao [n] | conciliar YYYY-MM | revisao');
+    console.error('comandos: saldo | mes [n] | anomalias | previsao [n] | conciliar YYYY-MM | revisao | vigia');
     process.exit(1);
 }

@@ -3,7 +3,7 @@
  * Servidor HTTP mínimo da PMS fake (só node:http, escuta em 127.0.0.1).
  *   GET /meta
  *   GET /reservations?as_of=YYYY-MM-DD
- *   GET /statements/YYYY-MM
+ *   GET /statements/YYYY-MM[?as_of=YYYY-MM-DD]   (com as_of: extrato como estava naquela data)
  * Uso: PORT=4010 node src/pms/fake-pms-server.js   e depois   PMS_URL=http://127.0.0.1:4010 npm run sync
  */
 import http from 'node:http';
@@ -24,7 +24,7 @@ export function createServer() {
         return send(200, await pms.reservations({ asOf }));
       }
       const m = url.pathname.match(/^\/statements\/(\d{4}-\d{2})$/);
-      if (m) return send(200, await pms.statement({ month: m[1] }));
+      if (m) return send(200, await pms.statement({ month: m[1], asOf: url.searchParams.get('as_of') || undefined }));
       return send(404, { error: 'não encontrado' });
     } catch (e) {
       return send(500, { error: e.message });

@@ -1,0 +1,37 @@
+{
+ "edits": [
+  {
+   "id": "d2fbac6389b26ac72085abba",
+   "visible_from": "2026-09-12",
+   "set": {
+    "value": 334.5
+   }
+  },
+  {
+   "id": "d2fbac6389b26ac72085abba",
+   "visible_from": "2026-10-06",
+   "set": {
+    "date": "2026-08-19"
+   }
+  }
+ ],
+ "removals": [
+  {
+   "id": "c9c44827ed5259c129656507",
+   "visible_from": "2026-10-21"
+  },
+  {
+   "id": "fe8529a541148b15d04f97ba",
+   "visible_from": "2026-10-08"
+  }
+ ],
+ "cases": {
+  "edited": "d2fbac6389b26ac72085abba",
+  "duplicate_removed": "c9c44827ed5259c129656507",
+  "removed_and_readded": {
+   "old": "fe8529a541148b15d04f97ba",
+   "new": "f86051795b6171e9a85e687d"
+  },
+  "retroactive": "6c60cc7b9f958be15c854137"
+ }
+}
