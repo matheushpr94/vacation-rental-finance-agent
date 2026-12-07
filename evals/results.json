@@ -20,8 +20,13 @@
     "total": 98
   },
   {
+    "name": "vigia do extrato (chave estável)",
+    "passed": 17,
+    "total": 17
+  },
+  {
     "name": "saldos, anomalias, escrita",
-    "passed": 18,
-    "total": 18
+    "passed": 19,
+    "total": 19
   }
 ]

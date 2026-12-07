@@ -12,7 +12,9 @@ import { emptyStore } from '../src/lib/store.js';
 import { balances as balancesImpl } from '../src/lib/finance.js';
 import { detectAnomalies } from '../src/lib/anomalies.js';
 import { createManualEntry } from '../src/lib/manual-entry.js';
+import { removeOrphan } from '../src/lib/ledger-watch.js';
 import { round2 } from '../src/lib/util.js';
+import { viewStatement } from '../src/pms/client.js';
 import { check, summarize, printReport, isMain } from './harness.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,15 +24,17 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pms', f), '
 export function groundTruth() {
   const meta = read('meta.json');
   const st = read('statements.json');
+  const changes = read('changes.json');
   const res = read('reservations.json');
   const seen = new Set();
   let credits = 0, debits = 0;
-  for (const m of Object.values(st)) {
+  // o extrato como a PMS mostra na data (edições aplicadas, removidos fora); cada item conta 1 vez (pelo id)
+  for (const raw of Object.values(st)) {
+    const m = viewStatement(raw, changes, meta.as_of);
     for (const [kind, list] of [['c', m.credits], ['d', m.debits]]) {
       for (const x of list) {
-        const k = `${kind}|${x.date}|${x.description}|${x.value}`;
-        if (x.date >= meta.as_of || seen.has(k)) continue;
-        seen.add(k);
+        if (x.date >= meta.as_of || seen.has(x.id)) continue;
+        seen.add(x.id);
         if (kind === 'c') credits += x.value; else debits += x.value;
       }
     }
@@ -50,6 +54,10 @@ export async function run({ balances = balancesImpl } = {}) {
   const res = [];
   const truth = groundTruth();
   const { store } = await replay({ store: emptyStore() });
+  // a duplicata que a gestora removeu fica na fila de revisão até um humano confirmar (nunca sai sozinha)
+  const pending = round2((store.ledger_review || []).reduce((s, o) => s + (o.type === 'debit' ? o.amount : -o.amount), 0));
+  check(res, 'antes da revisão: diferença = exatamente a fila do vigia', Math.abs((truth.accounting - balances(store).accounting) - pending) <= 0.05 && pending > 0, `fila ${pending}`);
+  for (const o of [...(store.ledger_review || [])]) removeOrphan(store, { transaction_id: o.id, reason: 'eval: humano aprovou', confirmed: true }, { at: truth.as_of });
   const b = balances(store);
   for (const k of ['accounting', 'confirmed', 'projected']) check(res, `saldo ${k} = verdade`, Math.abs(b[k] - truth[k]) <= 0.05, `calculado ${b[k]} vs verdade ${truth[k]}`);
   check(res, 'projetado ≥ confirmado ≥ contábil', b.projected >= b.confirmed && b.confirmed >= b.accounting);
