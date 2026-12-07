@@ -26,7 +26,7 @@ try {
   await client.connect(transport);
   const { tools } = await client.listTools();
   const names = tools.map((t) => t.name).sort();
-  ok(['create_manual_entry', 'get_anomalies', 'get_forecast', 'get_monthly_breakdown', 'get_real_balance', 'get_transactions'].every((n) => names.includes(n)), `tools: ${names.join(', ')}`);
+  ok(['create_manual_entry', 'get_anomalies', 'get_forecast', 'get_ledger_review', 'get_monthly_breakdown', 'get_real_balance', 'get_transactions', 'remove_orphan_transaction'].every((n) => names.includes(n)), `tools: ${names.join(', ')}`);
 
   const call = async (name, args = {}) => { const r = await client.callTool({ name, arguments: args }); return { isError: r.isError, data: JSON.parse(r.content[0].text) }; };
   const bal = await call('get_real_balance');
@@ -47,6 +47,15 @@ try {
   ok(p2.data.status === 'created', 'create_manual_entry confirmed → grava');
   const p3 = await call('create_manual_entry', { ...entry, date: '2030-01-01', confirmed: true });
   ok(p3.isError === true && p3.data.status === 'rejected', `create_manual_entry data futura → rejeitado (${p3.data.errors?.[0]})`);
+  const lr = await call('get_ledger_review');
+  ok(lr.data.count === 1, `get_ledger_review → ${lr.data.count} item na fila (a duplicata que a gestora removeu)`);
+  const id = lr.data.items[0]?.id;
+  const r1 = await call('remove_orphan_transaction', { transaction_id: id, reason: 'gestora removeu da PMS' });
+  ok(r1.data.status === 'pending_confirmation', 'remove_orphan_transaction sem confirmed → prévia');
+  const r2 = await call('remove_orphan_transaction', { transaction_id: id, reason: 'gestora removeu da PMS', confirmed: true });
+  ok(r2.data.status === 'deleted', 'remove_orphan_transaction confirmed → remove');
+  const bal2 = await call('get_real_balance');
+  ok(Math.abs(bal2.data.accounting - (bal.data.accounting + lr.data.total) + 350) < 0.01, `saldo sobe exatamente o valor do órfão removido (${bal.data.accounting} → ${bal2.data.accounting})`);
   const bad = await client.callTool({ name: 'get_transactions', arguments: { limit: 10_000 } });
   ok(bad.isError === true, 'schema zod rejeita limit fora da faixa');
 } finally {
