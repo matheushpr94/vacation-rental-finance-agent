@@ -98,7 +98,7 @@ const normalize = (list) => list.map((p) => ({
 /**
  * @param {{observation:string, net_value:number, check_in:string}} input
  * @param {{llm?: (prompt:string)=>Promise<string>, attempts?:number, validate?:boolean, log?:Function}} deps
- *   `llm` é injetado: em produção vem de createAnthropicLLM(); nos evals, de respostas mock.
+ *   `llm` é injetado: em produção vem de createLLM() (API ou Claude Code CLI); nos evals, de respostas mock.
  *   `validate:false` existe só para o selftest provar que o eval reprova um parser sem validação.
  * @returns {Promise<{installments:Array, source:'llm'|'fallback', attempts:number, errors:string[]}>}
  */
